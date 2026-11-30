@@ -1,0 +1,4381 @@
+{
+  "scenario": "traffic_surge",
+  "spike": "S4-R1",
+  "description": "Spike S4-R1: Rigorous Bisection, Monotonicity Mapping, and Bottleneck Root Cause Isolation",
+  "reference": {
+    "s_max_reference_rps": 75.0,
+    "reference_definition": "TDS \u00a78.1: s_max = 75.0 excess bulk RPS above nominal 25 RPS (total 100 RPS). f_eff = s*(surge) / 75.0.",
+    "allowed_f_eff_range": [
+      0.4,
+      0.55
+    ],
+    "allowed_s_star_range_rps": [
+      30.0,
+      41.25
+    ]
+  },
+  "part_1_bottleneck_root_cause": {
+    "root_cause_summary": "Primary failure originates in Order Service worker semaphore queuing. As offered rate approaches ~75-80 RPS, arrival rate exceeds Order Service worker semaphore throughput under event loop scheduling. Order queue wait rises to ~450-550ms. As a direct consequence, in-flight requests at Gateway reach WORKER_CONCURRENCY_LIMIT (50), causing Gateway to return 429 concurrency sheds on both bulk and nominal traffic."
+  },
+  "part_2_bisection_trials": [
+    {
+      "excess_bulk_rps": 35.0,
+      "config_total_rps": 60.0,
+      "achieved_total_rps_mean": 59.43,
+      "limiter_enabled": false,
+      "throttle_rps": 0.0,
+      "outcome": "PASS",
+      "ticks_evaluated": 6,
+      "sustained_breach": false,
+      "final_breach_streak": 0,
+      "tick_history": [
+        {
+          "tick": 1,
+          "duration_sec": 10.1,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.11,
+            "bulk": 39.33,
+            "total": 59.43
+          },
+          "admitted_rps": {
+            "nominal": 20.11,
+            "bulk": 39.33,
+            "total": 59.43
+          },
+          "completed_rps": {
+            "nominal": 20.11,
+            "bulk": 39.33,
+            "total": 59.43
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 101.86,
+          "p90_ms": 123.84,
+          "p95_ms": 129.87,
+          "p99_ms": 144.82,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 19.12,
+          "service_cpu_percent": {
+            "inventory-service": 9.8,
+            "payment-service": 9.6,
+            "order-service": 48.1,
+            "gateway": 30.3,
+            "docker-proxy": 5.3
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 2,
+          "duration_sec": 10.1,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.9,
+            "bulk": 39.51,
+            "total": 59.41
+          },
+          "admitted_rps": {
+            "nominal": 19.9,
+            "bulk": 39.51,
+            "total": 59.41
+          },
+          "completed_rps": {
+            "nominal": 19.9,
+            "bulk": 39.51,
+            "total": 59.41
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 97.95,
+          "p90_ms": 116.2,
+          "p95_ms": 123.55,
+          "p99_ms": 136.02,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 20.08,
+          "service_cpu_percent": {
+            "inventory-service": 8.4,
+            "payment-service": 9.0,
+            "order-service": 64.5,
+            "gateway": 39.7,
+            "docker-proxy": 0.2
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 3,
+          "duration_sec": 10.1,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.71,
+            "bulk": 39.42,
+            "total": 59.13
+          },
+          "admitted_rps": {
+            "nominal": 19.71,
+            "bulk": 39.42,
+            "total": 59.13
+          },
+          "completed_rps": {
+            "nominal": 19.71,
+            "bulk": 39.42,
+            "total": 59.13
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 100.55,
+          "p90_ms": 122.83,
+          "p95_ms": 126.44,
+          "p99_ms": 152.57,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 19.1,
+          "service_cpu_percent": {
+            "inventory-service": 7.4,
+            "payment-service": 6.8,
+            "order-service": 65.9,
+            "gateway": 40.8,
+            "docker-proxy": 0.5
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 4,
+          "duration_sec": 10.08,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.94,
+            "bulk": 38.61,
+            "total": 59.55
+          },
+          "admitted_rps": {
+            "nominal": 20.94,
+            "bulk": 38.61,
+            "total": 59.55
+          },
+          "completed_rps": {
+            "nominal": 20.94,
+            "bulk": 38.61,
+            "total": 59.55
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 99.69,
+          "p90_ms": 117.88,
+          "p95_ms": 124.32,
+          "p99_ms": 141.25,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 20.88,
+          "service_cpu_percent": {
+            "inventory-service": 6.4,
+            "payment-service": 7.4,
+            "order-service": 64.0,
+            "gateway": 39.8,
+            "docker-proxy": 0.6
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 5,
+          "duration_sec": 10.08,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.74,
+            "bulk": 39.77,
+            "total": 59.5
+          },
+          "admitted_rps": {
+            "nominal": 19.74,
+            "bulk": 39.77,
+            "total": 59.5
+          },
+          "completed_rps": {
+            "nominal": 19.74,
+            "bulk": 39.77,
+            "total": 59.5
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 99.39,
+          "p90_ms": 118.06,
+          "p95_ms": 123.38,
+          "p99_ms": 129.93,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 19.89,
+          "service_cpu_percent": {
+            "inventory-service": 8.8,
+            "payment-service": 8.1,
+            "order-service": 64.9,
+            "gateway": 37.0,
+            "docker-proxy": 0.0
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 6,
+          "duration_sec": 10.07,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.86,
+            "bulk": 40.7,
+            "total": 59.56
+          },
+          "admitted_rps": {
+            "nominal": 18.86,
+            "bulk": 40.7,
+            "total": 59.56
+          },
+          "completed_rps": {
+            "nominal": 18.86,
+            "bulk": 40.7,
+            "total": 59.56
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 106.05,
+          "p90_ms": 132.06,
+          "p95_ms": 150.48,
+          "p99_ms": 228.61,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 21.72,
+          "service_cpu_percent": {
+            "inventory-service": 9.8,
+            "payment-service": 7.8,
+            "order-service": 62.3,
+            "gateway": 35.0,
+            "docker-proxy": 0.0
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        }
+      ]
+    },
+    {
+      "excess_bulk_rps": 60.0,
+      "config_total_rps": 85.0,
+      "achieved_total_rps_mean": 80.9,
+      "limiter_enabled": false,
+      "throttle_rps": 0.0,
+      "outcome": "PASS",
+      "ticks_evaluated": 14,
+      "sustained_breach": false,
+      "final_breach_streak": 6,
+      "tick_history": [
+        {
+          "tick": 1,
+          "duration_sec": 10.1,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.11,
+            "bulk": 65.04,
+            "total": 84.14
+          },
+          "admitted_rps": {
+            "nominal": 19.11,
+            "bulk": 65.04,
+            "total": 84.14
+          },
+          "completed_rps": {
+            "nominal": 19.11,
+            "bulk": 65.04,
+            "total": 84.14
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 121.28,
+          "p90_ms": 152.98,
+          "p95_ms": 157.99,
+          "p99_ms": 200.84,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 23.15,
+          "service_cpu_percent": {
+            "inventory-service": 9.5,
+            "payment-service": 11.2,
+            "order-service": 60.0,
+            "gateway": 36.9,
+            "docker-proxy": 4.5
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 2,
+          "duration_sec": 10.51,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.27,
+            "bulk": 62.62,
+            "total": 80.89
+          },
+          "admitted_rps": {
+            "nominal": 17.99,
+            "bulk": 61.67,
+            "total": 79.65
+          },
+          "completed_rps": {
+            "nominal": 17.99,
+            "bulk": 61.67,
+            "total": 79.65
+          },
+          "http_429_counts": {
+            "nominal": 3,
+            "bulk": 10,
+            "total": 13
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.9844,
+          "p50_ms": 455.09,
+          "p90_ms": 656.36,
+          "p95_ms": 701.11,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 349.06,
+          "order_self_time_p95_ms": 37.34,
+          "service_cpu_percent": {
+            "inventory-service": 8.3,
+            "payment-service": 7.9,
+            "order-service": 93.5,
+            "gateway": 52.2,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 1
+        },
+        {
+          "tick": 3,
+          "duration_sec": 10.65,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.56,
+            "bulk": 62.26,
+            "total": 79.82
+          },
+          "admitted_rps": {
+            "nominal": 16.9,
+            "bulk": 60.66,
+            "total": 77.57
+          },
+          "completed_rps": {
+            "nominal": 16.9,
+            "bulk": 60.66,
+            "total": 77.57
+          },
+          "http_429_counts": {
+            "nominal": 7,
+            "bulk": 17,
+            "total": 24
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.9626,
+          "p50_ms": 348.9,
+          "p90_ms": 730.63,
+          "p95_ms": 863.71,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 401.82,
+          "order_self_time_p95_ms": 40.33,
+          "service_cpu_percent": {
+            "inventory-service": 7.6,
+            "payment-service": 9.7,
+            "order-service": 95.3,
+            "gateway": 50.9,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 2
+        },
+        {
+          "tick": 4,
+          "duration_sec": 10.56,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 21.69,
+            "bulk": 58.24,
+            "total": 79.92
+          },
+          "admitted_rps": {
+            "nominal": 19.32,
+            "bulk": 51.8,
+            "total": 71.12
+          },
+          "completed_rps": {
+            "nominal": 19.32,
+            "bulk": 51.8,
+            "total": 71.12
+          },
+          "http_429_counts": {
+            "nominal": 25,
+            "bulk": 68,
+            "total": 93
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.8908,
+          "p50_ms": 150.68,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 549.13,
+          "order_self_time_p95_ms": 45.36,
+          "service_cpu_percent": {
+            "inventory-service": 8.7,
+            "payment-service": 8.3,
+            "order-service": 88.5,
+            "gateway": 50.7,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 3
+        },
+        {
+          "tick": 5,
+          "duration_sec": 10.1,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.99,
+            "bulk": 63.18,
+            "total": 84.17
+          },
+          "admitted_rps": {
+            "nominal": 20.99,
+            "bulk": 63.18,
+            "total": 84.17
+          },
+          "completed_rps": {
+            "nominal": 20.99,
+            "bulk": 63.18,
+            "total": 84.17
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 113.03,
+          "p90_ms": 141.28,
+          "p95_ms": 148.73,
+          "p99_ms": 158.43,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 20.15,
+          "service_cpu_percent": {
+            "inventory-service": 8.8,
+            "payment-service": 12.2,
+            "order-service": 85.1,
+            "gateway": 50.6,
+            "docker-proxy": 0.0
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 6,
+          "duration_sec": 10.61,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.32,
+            "bulk": 60.79,
+            "total": 80.12
+          },
+          "admitted_rps": {
+            "nominal": 18.66,
+            "bulk": 57.87,
+            "total": 76.53
+          },
+          "completed_rps": {
+            "nominal": 18.66,
+            "bulk": 57.87,
+            "total": 76.53
+          },
+          "http_429_counts": {
+            "nominal": 7,
+            "bulk": 31,
+            "total": 38
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.9659,
+          "p50_ms": 135.12,
+          "p90_ms": 777.76,
+          "p95_ms": 955.22,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 434.0,
+          "order_self_time_p95_ms": 37.79,
+          "service_cpu_percent": {
+            "inventory-service": 7.4,
+            "payment-service": 6.8,
+            "order-service": 90.7,
+            "gateway": 47.6,
+            "docker-proxy": 0.3
+          },
+          "verdict": "BREACH",
+          "breach_streak": 1
+        },
+        {
+          "tick": 7,
+          "duration_sec": 10.56,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.83,
+            "bulk": 59.65,
+            "total": 80.48
+          },
+          "admitted_rps": {
+            "nominal": 18.84,
+            "bulk": 54.82,
+            "total": 73.67
+          },
+          "completed_rps": {
+            "nominal": 18.84,
+            "bulk": 54.82,
+            "total": 73.67
+          },
+          "http_429_counts": {
+            "nominal": 21,
+            "bulk": 51,
+            "total": 72
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.9045,
+          "p50_ms": 154.34,
+          "p90_ms": 1349.61,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 435.7,
+          "order_self_time_p95_ms": 35.24,
+          "service_cpu_percent": {
+            "inventory-service": 5.5,
+            "payment-service": 6.2,
+            "order-service": 89.6,
+            "gateway": 55.2,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 2
+        },
+        {
+          "tick": 8,
+          "duration_sec": 10.1,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.21,
+            "bulk": 64.96,
+            "total": 84.17
+          },
+          "admitted_rps": {
+            "nominal": 19.21,
+            "bulk": 64.96,
+            "total": 84.17
+          },
+          "completed_rps": {
+            "nominal": 19.21,
+            "bulk": 64.96,
+            "total": 84.17
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 117.96,
+          "p90_ms": 150.23,
+          "p95_ms": 157.77,
+          "p99_ms": 196.12,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 21.29,
+          "service_cpu_percent": {
+            "inventory-service": 6.7,
+            "payment-service": 9.9,
+            "order-service": 86.6,
+            "gateway": 47.0,
+            "docker-proxy": 0.2
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 9,
+          "duration_sec": 10.59,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.17,
+            "bulk": 61.09,
+            "total": 80.25
+          },
+          "admitted_rps": {
+            "nominal": 16.62,
+            "bulk": 53.06,
+            "total": 69.68
+          },
+          "completed_rps": {
+            "nominal": 16.62,
+            "bulk": 53.06,
+            "total": 69.68
+          },
+          "http_429_counts": {
+            "nominal": 27,
+            "bulk": 85,
+            "total": 112
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.867,
+          "p50_ms": 664.86,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 467.34,
+          "order_self_time_p95_ms": 36.52,
+          "service_cpu_percent": {
+            "inventory-service": 8.6,
+            "payment-service": 6.5,
+            "order-service": 92.6,
+            "gateway": 51.8,
+            "docker-proxy": 0.3
+          },
+          "verdict": "BREACH",
+          "breach_streak": 1
+        },
+        {
+          "tick": 10,
+          "duration_sec": 10.56,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 21.12,
+            "bulk": 59.39,
+            "total": 80.51
+          },
+          "admitted_rps": {
+            "nominal": 16.95,
+            "bulk": 50.01,
+            "total": 66.96
+          },
+          "completed_rps": {
+            "nominal": 16.95,
+            "bulk": 50.01,
+            "total": 66.96
+          },
+          "http_429_counts": {
+            "nominal": 44,
+            "bulk": 99,
+            "total": 143
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.8027,
+          "p50_ms": 743.26,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 483.59,
+          "order_self_time_p95_ms": 41.95,
+          "service_cpu_percent": {
+            "inventory-service": 8.1,
+            "payment-service": 7.0,
+            "order-service": 93.4,
+            "gateway": 55.5,
+            "docker-proxy": 0.3
+          },
+          "verdict": "BREACH",
+          "breach_streak": 2
+        },
+        {
+          "tick": 11,
+          "duration_sec": 10.85,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.06,
+            "bulk": 61.31,
+            "total": 78.37
+          },
+          "admitted_rps": {
+            "nominal": 9.31,
+            "bulk": 37.62,
+            "total": 46.93
+          },
+          "completed_rps": {
+            "nominal": 9.31,
+            "bulk": 37.62,
+            "total": 46.93
+          },
+          "http_429_counts": {
+            "nominal": 84,
+            "bulk": 257,
+            "total": 341
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5459,
+          "p50_ms": 1472.4,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 761.04,
+          "order_self_time_p95_ms": 50.18,
+          "service_cpu_percent": {
+            "inventory-service": 5.6,
+            "payment-service": 6.2,
+            "order-service": 95.6,
+            "gateway": 50.0,
+            "docker-proxy": 0.3
+          },
+          "verdict": "BREACH",
+          "breach_streak": 3
+        },
+        {
+          "tick": 12,
+          "duration_sec": 10.62,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.8,
+            "bulk": 62.24,
+            "total": 80.03
+          },
+          "admitted_rps": {
+            "nominal": 11.96,
+            "bulk": 45.1,
+            "total": 57.06
+          },
+          "completed_rps": {
+            "nominal": 11.96,
+            "bulk": 45.1,
+            "total": 57.06
+          },
+          "http_429_counts": {
+            "nominal": 62,
+            "bulk": 182,
+            "total": 244
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.672,
+          "p50_ms": 938.36,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 539.27,
+          "order_self_time_p95_ms": 46.59,
+          "service_cpu_percent": {
+            "inventory-service": 5.6,
+            "payment-service": 6.2,
+            "order-service": 97.7,
+            "gateway": 55.3,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 4
+        },
+        {
+          "tick": 13,
+          "duration_sec": 10.57,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.92,
+            "bulk": 61.12,
+            "total": 80.05
+          },
+          "admitted_rps": {
+            "nominal": 14.76,
+            "bulk": 45.6,
+            "total": 60.37
+          },
+          "completed_rps": {
+            "nominal": 14.76,
+            "bulk": 45.6,
+            "total": 60.37
+          },
+          "http_429_counts": {
+            "nominal": 44,
+            "bulk": 164,
+            "total": 208
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.78,
+          "p50_ms": 833.96,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 629.42,
+          "order_self_time_p95_ms": 44.47,
+          "service_cpu_percent": {
+            "inventory-service": 7.5,
+            "payment-service": 5.5,
+            "order-service": 96.4,
+            "gateway": 54.1,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 5
+        },
+        {
+          "tick": 14,
+          "duration_sec": 10.67,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 65.0,
+            "total": 85.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.24,
+            "bulk": 62.41,
+            "total": 79.65
+          },
+          "admitted_rps": {
+            "nominal": 16.02,
+            "bulk": 56.31,
+            "total": 72.34
+          },
+          "completed_rps": {
+            "nominal": 16.02,
+            "bulk": 56.31,
+            "total": 72.34
+          },
+          "http_429_counts": {
+            "nominal": 13,
+            "bulk": 65,
+            "total": 78
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.9293,
+          "p50_ms": 153.4,
+          "p90_ms": 957.3,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 482.15,
+          "order_self_time_p95_ms": 37.28,
+          "service_cpu_percent": {
+            "inventory-service": 10.5,
+            "payment-service": 10.0,
+            "order-service": 92.8,
+            "gateway": 47.9,
+            "docker-proxy": 0.4
+          },
+          "verdict": "BREACH",
+          "breach_streak": 6
+        }
+      ]
+    },
+    {
+      "excess_bulk_rps": 75.0,
+      "config_total_rps": 100.0,
+      "achieved_total_rps_mean": 94.19,
+      "limiter_enabled": false,
+      "throttle_rps": 0.0,
+      "outcome": "FAIL",
+      "ticks_evaluated": 12,
+      "sustained_breach": true,
+      "final_breach_streak": 12,
+      "tick_history": [
+        {
+          "tick": 1,
+          "duration_sec": 10.65,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.56,
+            "bulk": 76.36,
+            "total": 93.93
+          },
+          "admitted_rps": {
+            "nominal": 10.61,
+            "bulk": 48.28,
+            "total": 58.89
+          },
+          "completed_rps": {
+            "nominal": 10.61,
+            "bulk": 48.19,
+            "total": 58.8
+          },
+          "http_429_counts": {
+            "nominal": 74,
+            "bulk": 299,
+            "total": 373
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6043,
+          "p50_ms": 976.63,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 546.1,
+          "order_self_time_p95_ms": 40.47,
+          "service_cpu_percent": {
+            "inventory-service": 11.2,
+            "payment-service": 10.4,
+            "order-service": 59.9,
+            "gateway": 37.3,
+            "docker-proxy": 5.2
+          },
+          "verdict": "BREACH",
+          "breach_streak": 1
+        },
+        {
+          "tick": 2,
+          "duration_sec": 10.56,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.14,
+            "bulk": 75.6,
+            "total": 94.73
+          },
+          "admitted_rps": {
+            "nominal": 12.32,
+            "bulk": 49.07,
+            "total": 61.39
+          },
+          "completed_rps": {
+            "nominal": 12.32,
+            "bulk": 49.07,
+            "total": 61.39
+          },
+          "http_429_counts": {
+            "nominal": 72,
+            "bulk": 280,
+            "total": 352
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6436,
+          "p50_ms": 899.49,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 517.21,
+          "order_self_time_p95_ms": 41.45,
+          "service_cpu_percent": {
+            "inventory-service": 6.5,
+            "payment-service": 5.2,
+            "order-service": 97.5,
+            "gateway": 56.5,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 2
+        },
+        {
+          "tick": 3,
+          "duration_sec": 10.6,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.12,
+            "bulk": 75.68,
+            "total": 93.8
+          },
+          "admitted_rps": {
+            "nominal": 10.66,
+            "bulk": 48.31,
+            "total": 58.98
+          },
+          "completed_rps": {
+            "nominal": 10.66,
+            "bulk": 48.31,
+            "total": 58.98
+          },
+          "http_429_counts": {
+            "nominal": 79,
+            "bulk": 290,
+            "total": 369
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5885,
+          "p50_ms": 1042.19,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 567.81,
+          "order_self_time_p95_ms": 42.26,
+          "service_cpu_percent": {
+            "inventory-service": 8.0,
+            "payment-service": 8.7,
+            "order-service": 96.4,
+            "gateway": 56.3,
+            "docker-proxy": 0.4
+          },
+          "verdict": "BREACH",
+          "breach_streak": 3
+        },
+        {
+          "tick": 4,
+          "duration_sec": 10.69,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.28,
+            "bulk": 74.29,
+            "total": 93.57
+          },
+          "admitted_rps": {
+            "nominal": 11.98,
+            "bulk": 45.76,
+            "total": 57.73
+          },
+          "completed_rps": {
+            "nominal": 11.98,
+            "bulk": 45.76,
+            "total": 57.73
+          },
+          "http_429_counts": {
+            "nominal": 78,
+            "bulk": 305,
+            "total": 383
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6214,
+          "p50_ms": 955.44,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 539.56,
+          "order_self_time_p95_ms": 39.79,
+          "service_cpu_percent": {
+            "inventory-service": 4.1,
+            "payment-service": 5.8,
+            "order-service": 98.1,
+            "gateway": 52.0,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 4
+        },
+        {
+          "tick": 5,
+          "duration_sec": 10.57,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.49,
+            "bulk": 75.13,
+            "total": 94.63
+          },
+          "admitted_rps": {
+            "nominal": 12.4,
+            "bulk": 45.23,
+            "total": 57.63
+          },
+          "completed_rps": {
+            "nominal": 12.4,
+            "bulk": 45.23,
+            "total": 57.63
+          },
+          "http_429_counts": {
+            "nominal": 75,
+            "bulk": 316,
+            "total": 391
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6359,
+          "p50_ms": 981.33,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 553.18,
+          "order_self_time_p95_ms": 40.5,
+          "service_cpu_percent": {
+            "inventory-service": 5.2,
+            "payment-service": 6.2,
+            "order-service": 97.1,
+            "gateway": 55.7,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 5
+        },
+        {
+          "tick": 6,
+          "duration_sec": 10.63,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.03,
+            "bulk": 77.07,
+            "total": 94.1
+          },
+          "admitted_rps": {
+            "nominal": 9.6,
+            "bulk": 47.24,
+            "total": 56.84
+          },
+          "completed_rps": {
+            "nominal": 9.6,
+            "bulk": 47.24,
+            "total": 56.84
+          },
+          "http_429_counts": {
+            "nominal": 79,
+            "bulk": 317,
+            "total": 396
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5635,
+          "p50_ms": 1041.86,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 563.96,
+          "order_self_time_p95_ms": 45.84,
+          "service_cpu_percent": {
+            "inventory-service": 6.3,
+            "payment-service": 7.8,
+            "order-service": 97.2,
+            "gateway": 54.8,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 6
+        },
+        {
+          "tick": 7,
+          "duration_sec": 10.54,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.13,
+            "bulk": 76.78,
+            "total": 94.91
+          },
+          "admitted_rps": {
+            "nominal": 11.77,
+            "bulk": 47.74,
+            "total": 59.51
+          },
+          "completed_rps": {
+            "nominal": 11.77,
+            "bulk": 47.74,
+            "total": 59.51
+          },
+          "http_429_counts": {
+            "nominal": 67,
+            "bulk": 306,
+            "total": 373
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6492,
+          "p50_ms": 938.13,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 499.74,
+          "order_self_time_p95_ms": 42.88,
+          "service_cpu_percent": {
+            "inventory-service": 6.4,
+            "payment-service": 6.4,
+            "order-service": 97.0,
+            "gateway": 55.4,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 7
+        },
+        {
+          "tick": 8,
+          "duration_sec": 10.62,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.93,
+            "bulk": 75.24,
+            "total": 94.17
+          },
+          "admitted_rps": {
+            "nominal": 11.3,
+            "bulk": 44.26,
+            "total": 55.56
+          },
+          "completed_rps": {
+            "nominal": 11.3,
+            "bulk": 44.26,
+            "total": 55.56
+          },
+          "http_429_counts": {
+            "nominal": 81,
+            "bulk": 329,
+            "total": 410
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.597,
+          "p50_ms": 1046.63,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 597.74,
+          "order_self_time_p95_ms": 44.49,
+          "service_cpu_percent": {
+            "inventory-service": 7.5,
+            "payment-service": 7.2,
+            "order-service": 98.0,
+            "gateway": 53.0,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 8
+        },
+        {
+          "tick": 9,
+          "duration_sec": 10.69,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.56,
+            "bulk": 73.93,
+            "total": 93.49
+          },
+          "admitted_rps": {
+            "nominal": 12.54,
+            "bulk": 43.24,
+            "total": 55.78
+          },
+          "completed_rps": {
+            "nominal": 12.54,
+            "bulk": 43.24,
+            "total": 55.78
+          },
+          "http_429_counts": {
+            "nominal": 75,
+            "bulk": 328,
+            "total": 403
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6411,
+          "p50_ms": 1010.77,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 589.69,
+          "order_self_time_p95_ms": 42.82,
+          "service_cpu_percent": {
+            "inventory-service": 5.7,
+            "payment-service": 6.4,
+            "order-service": 95.8,
+            "gateway": 52.6,
+            "docker-proxy": 0.3
+          },
+          "verdict": "BREACH",
+          "breach_streak": 9
+        },
+        {
+          "tick": 10,
+          "duration_sec": 10.55,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 16.97,
+            "bulk": 77.82,
+            "total": 94.78
+          },
+          "admitted_rps": {
+            "nominal": 9.67,
+            "bulk": 47.96,
+            "total": 57.63
+          },
+          "completed_rps": {
+            "nominal": 9.67,
+            "bulk": 47.96,
+            "total": 57.63
+          },
+          "http_429_counts": {
+            "nominal": 77,
+            "bulk": 315,
+            "total": 392
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5698,
+          "p50_ms": 1040.3,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 553.51,
+          "order_self_time_p95_ms": 42.28,
+          "service_cpu_percent": {
+            "inventory-service": 7.0,
+            "payment-service": 6.4,
+            "order-service": 97.1,
+            "gateway": 56.7,
+            "docker-proxy": 0.3
+          },
+          "verdict": "BREACH",
+          "breach_streak": 10
+        },
+        {
+          "tick": 11,
+          "duration_sec": 10.58,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 16.25,
+            "bulk": 78.24,
+            "total": 94.5
+          },
+          "admitted_rps": {
+            "nominal": 9.54,
+            "bulk": 48.1,
+            "total": 57.64
+          },
+          "completed_rps": {
+            "nominal": 9.54,
+            "bulk": 48.1,
+            "total": 57.64
+          },
+          "http_429_counts": {
+            "nominal": 71,
+            "bulk": 319,
+            "total": 390
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5872,
+          "p50_ms": 1017.77,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 582.15,
+          "order_self_time_p95_ms": 41.44,
+          "service_cpu_percent": {
+            "inventory-service": 7.8,
+            "payment-service": 6.8,
+            "order-service": 97.7,
+            "gateway": 54.2,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 11
+        },
+        {
+          "tick": 12,
+          "duration_sec": 10.62,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.9,
+            "bulk": 75.73,
+            "total": 93.63
+          },
+          "admitted_rps": {
+            "nominal": 13.09,
+            "bulk": 47.19,
+            "total": 60.28
+          },
+          "completed_rps": {
+            "nominal": 13.09,
+            "bulk": 47.19,
+            "total": 60.28
+          },
+          "http_429_counts": {
+            "nominal": 51,
+            "bulk": 303,
+            "total": 354
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.7316,
+          "p50_ms": 872.12,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 588.48,
+          "order_self_time_p95_ms": 42.74,
+          "service_cpu_percent": {
+            "inventory-service": 5.7,
+            "payment-service": 6.2,
+            "order-service": 95.9,
+            "gateway": 55.3,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 12
+        }
+      ]
+    }
+  ],
+  "part_3_boundary_validation": {
+    "val_pass": {
+      "excess_bulk_rps": 35.0,
+      "config_total_rps": 60.0,
+      "achieved_total_rps_mean": 59.5,
+      "limiter_enabled": false,
+      "throttle_rps": 0.0,
+      "outcome": "PASS",
+      "ticks_evaluated": 6,
+      "sustained_breach": false,
+      "final_breach_streak": 0,
+      "tick_history": [
+        {
+          "tick": 1,
+          "duration_sec": 10.08,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.14,
+            "bulk": 40.37,
+            "total": 59.51
+          },
+          "admitted_rps": {
+            "nominal": 19.14,
+            "bulk": 40.37,
+            "total": 59.51
+          },
+          "completed_rps": {
+            "nominal": 19.14,
+            "bulk": 40.37,
+            "total": 59.51
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 101.66,
+          "p90_ms": 122.15,
+          "p95_ms": 128.07,
+          "p99_ms": 138.81,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 20.32,
+          "service_cpu_percent": {
+            "inventory-service": 10.3,
+            "payment-service": 11.2,
+            "order-service": 51.5,
+            "gateway": 28.8,
+            "docker-proxy": 6.0
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 2,
+          "duration_sec": 10.08,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.64,
+            "bulk": 39.88,
+            "total": 59.52
+          },
+          "admitted_rps": {
+            "nominal": 19.64,
+            "bulk": 39.88,
+            "total": 59.52
+          },
+          "completed_rps": {
+            "nominal": 19.64,
+            "bulk": 39.88,
+            "total": 59.52
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 101.17,
+          "p90_ms": 124.5,
+          "p95_ms": 130.32,
+          "p99_ms": 205.57,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 19.81,
+          "service_cpu_percent": {
+            "inventory-service": 7.9,
+            "payment-service": 7.7,
+            "order-service": 64.3,
+            "gateway": 38.7,
+            "docker-proxy": 0.2
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 3,
+          "duration_sec": 10.09,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.52,
+            "bulk": 38.96,
+            "total": 59.49
+          },
+          "admitted_rps": {
+            "nominal": 20.52,
+            "bulk": 38.96,
+            "total": 59.49
+          },
+          "completed_rps": {
+            "nominal": 20.52,
+            "bulk": 38.96,
+            "total": 59.49
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 99.85,
+          "p90_ms": 121.28,
+          "p95_ms": 127.94,
+          "p99_ms": 143.03,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 20.97,
+          "service_cpu_percent": {
+            "inventory-service": 7.1,
+            "payment-service": 4.2,
+            "order-service": 61.2,
+            "gateway": 35.8,
+            "docker-proxy": 0.2
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 4,
+          "duration_sec": 10.09,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 21.31,
+            "bulk": 38.16,
+            "total": 59.47
+          },
+          "admitted_rps": {
+            "nominal": 21.31,
+            "bulk": 38.16,
+            "total": 59.47
+          },
+          "completed_rps": {
+            "nominal": 21.31,
+            "bulk": 38.16,
+            "total": 59.47
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 99.99,
+          "p90_ms": 116.87,
+          "p95_ms": 121.35,
+          "p99_ms": 136.48,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 19.98,
+          "service_cpu_percent": {
+            "inventory-service": 7.1,
+            "payment-service": 7.0,
+            "order-service": 63.9,
+            "gateway": 38.4,
+            "docker-proxy": 0.0
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 5,
+          "duration_sec": 10.09,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.12,
+            "bulk": 39.35,
+            "total": 59.47
+          },
+          "admitted_rps": {
+            "nominal": 20.12,
+            "bulk": 39.35,
+            "total": 59.47
+          },
+          "completed_rps": {
+            "nominal": 20.12,
+            "bulk": 39.35,
+            "total": 59.47
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 102.15,
+          "p90_ms": 131.89,
+          "p95_ms": 170.92,
+          "p99_ms": 245.75,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 19.55,
+          "service_cpu_percent": {
+            "inventory-service": 7.3,
+            "payment-service": 5.1,
+            "order-service": 63.3,
+            "gateway": 39.0,
+            "docker-proxy": 0.3
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 6,
+          "duration_sec": 10.08,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 40.0,
+            "total": 60.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 21.63,
+            "bulk": 37.89,
+            "total": 59.52
+          },
+          "admitted_rps": {
+            "nominal": 21.63,
+            "bulk": 37.89,
+            "total": 59.52
+          },
+          "completed_rps": {
+            "nominal": 21.63,
+            "bulk": 37.89,
+            "total": 59.52
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 98.8,
+          "p90_ms": 116.9,
+          "p95_ms": 125.34,
+          "p99_ms": 135.98,
+          "order_queue_wait_p95_ms": 0.02,
+          "order_self_time_p95_ms": 19.93,
+          "service_cpu_percent": {
+            "inventory-service": 5.6,
+            "payment-service": 5.6,
+            "order-service": 69.0,
+            "gateway": 38.1,
+            "docker-proxy": 0.0
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        }
+      ]
+    },
+    "val_fail": {
+      "excess_bulk_rps": 75.0,
+      "config_total_rps": 100.0,
+      "achieved_total_rps_mean": 93.6,
+      "limiter_enabled": false,
+      "throttle_rps": 0.0,
+      "outcome": "FAIL",
+      "ticks_evaluated": 12,
+      "sustained_breach": true,
+      "final_breach_streak": 12,
+      "tick_history": [
+        {
+          "tick": 1,
+          "duration_sec": 10.64,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.39,
+            "bulk": 75.65,
+            "total": 93.03
+          },
+          "admitted_rps": {
+            "nominal": 11.46,
+            "bulk": 48.49,
+            "total": 59.96
+          },
+          "completed_rps": {
+            "nominal": 11.46,
+            "bulk": 48.49,
+            "total": 59.96
+          },
+          "http_429_counts": {
+            "nominal": 63,
+            "bulk": 289,
+            "total": 352
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6595,
+          "p50_ms": 871.49,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 506.9,
+          "order_self_time_p95_ms": 40.37,
+          "service_cpu_percent": {
+            "inventory-service": 9.4,
+            "payment-service": 9.0,
+            "order-service": 58.2,
+            "gateway": 38.1,
+            "docker-proxy": 5.5
+          },
+          "verdict": "BREACH",
+          "breach_streak": 1
+        },
+        {
+          "tick": 2,
+          "duration_sec": 10.66,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.83,
+            "bulk": 75.99,
+            "total": 93.82
+          },
+          "admitted_rps": {
+            "nominal": 10.79,
+            "bulk": 43.53,
+            "total": 54.32
+          },
+          "completed_rps": {
+            "nominal": 10.79,
+            "bulk": 43.53,
+            "total": 54.32
+          },
+          "http_429_counts": {
+            "nominal": 75,
+            "bulk": 346,
+            "total": 421
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6053,
+          "p50_ms": 1163.25,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 662.52,
+          "order_self_time_p95_ms": 46.94,
+          "service_cpu_percent": {
+            "inventory-service": 7.5,
+            "payment-service": 7.3,
+            "order-service": 96.7,
+            "gateway": 57.3,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 2
+        },
+        {
+          "tick": 3,
+          "duration_sec": 10.58,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.81,
+            "bulk": 75.22,
+            "total": 94.03
+          },
+          "admitted_rps": {
+            "nominal": 12.47,
+            "bulk": 44.7,
+            "total": 57.17
+          },
+          "completed_rps": {
+            "nominal": 12.47,
+            "bulk": 44.7,
+            "total": 57.17
+          },
+          "http_429_counts": {
+            "nominal": 67,
+            "bulk": 323,
+            "total": 390
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6633,
+          "p50_ms": 994.98,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 575.75,
+          "order_self_time_p95_ms": 45.56,
+          "service_cpu_percent": {
+            "inventory-service": 7.2,
+            "payment-service": 8.9,
+            "order-service": 94.3,
+            "gateway": 54.8,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 3
+        },
+        {
+          "tick": 4,
+          "duration_sec": 10.66,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.14,
+            "bulk": 74.7,
+            "total": 93.85
+          },
+          "admitted_rps": {
+            "nominal": 10.51,
+            "bulk": 41.01,
+            "total": 51.52
+          },
+          "completed_rps": {
+            "nominal": 10.51,
+            "bulk": 41.01,
+            "total": 51.52
+          },
+          "http_429_counts": {
+            "nominal": 92,
+            "bulk": 359,
+            "total": 451
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.549,
+          "p50_ms": 1356.74,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 656.89,
+          "order_self_time_p95_ms": 46.94,
+          "service_cpu_percent": {
+            "inventory-service": 6.0,
+            "payment-service": 6.9,
+            "order-service": 97.0,
+            "gateway": 56.0,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 4
+        },
+        {
+          "tick": 5,
+          "duration_sec": 10.65,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.01,
+            "bulk": 73.93,
+            "total": 93.94
+          },
+          "admitted_rps": {
+            "nominal": 11.55,
+            "bulk": 43.31,
+            "total": 54.86
+          },
+          "completed_rps": {
+            "nominal": 11.55,
+            "bulk": 43.31,
+            "total": 54.86
+          },
+          "http_429_counts": {
+            "nominal": 90,
+            "bulk": 326,
+            "total": 416
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5775,
+          "p50_ms": 1127.83,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 603.0,
+          "order_self_time_p95_ms": 45.11,
+          "service_cpu_percent": {
+            "inventory-service": 6.2,
+            "payment-service": 6.7,
+            "order-service": 97.0,
+            "gateway": 56.6,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 5
+        },
+        {
+          "tick": 6,
+          "duration_sec": 10.7,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 16.63,
+            "bulk": 76.04,
+            "total": 92.67
+          },
+          "admitted_rps": {
+            "nominal": 10.09,
+            "bulk": 49.42,
+            "total": 59.51
+          },
+          "completed_rps": {
+            "nominal": 10.09,
+            "bulk": 49.42,
+            "total": 59.51
+          },
+          "http_429_counts": {
+            "nominal": 70,
+            "bulk": 285,
+            "total": 355
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6067,
+          "p50_ms": 946.87,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 520.64,
+          "order_self_time_p95_ms": 39.9,
+          "service_cpu_percent": {
+            "inventory-service": 7.9,
+            "payment-service": 7.2,
+            "order-service": 96.5,
+            "gateway": 55.2,
+            "docker-proxy": 0.0
+          },
+          "verdict": "BREACH",
+          "breach_streak": 6
+        },
+        {
+          "tick": 7,
+          "duration_sec": 10.64,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 17.95,
+            "bulk": 76.04,
+            "total": 94.0
+          },
+          "admitted_rps": {
+            "nominal": 10.72,
+            "bulk": 47.47,
+            "total": 58.18
+          },
+          "completed_rps": {
+            "nominal": 10.72,
+            "bulk": 47.47,
+            "total": 58.18
+          },
+          "http_429_counts": {
+            "nominal": 77,
+            "bulk": 304,
+            "total": 381
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5969,
+          "p50_ms": 967.81,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 518.63,
+          "order_self_time_p95_ms": 40.21,
+          "service_cpu_percent": {
+            "inventory-service": 6.5,
+            "payment-service": 7.5,
+            "order-service": 97.8,
+            "gateway": 52.9,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 7
+        },
+        {
+          "tick": 8,
+          "duration_sec": 10.55,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.25,
+            "bulk": 75.48,
+            "total": 94.72
+          },
+          "admitted_rps": {
+            "nominal": 12.23,
+            "bulk": 43.24,
+            "total": 55.47
+          },
+          "completed_rps": {
+            "nominal": 12.23,
+            "bulk": 43.24,
+            "total": 55.47
+          },
+          "http_429_counts": {
+            "nominal": 74,
+            "bulk": 340,
+            "total": 414
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6355,
+          "p50_ms": 990.32,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 567.16,
+          "order_self_time_p95_ms": 44.55,
+          "service_cpu_percent": {
+            "inventory-service": 8.1,
+            "payment-service": 5.6,
+            "order-service": 97.6,
+            "gateway": 55.7,
+            "docker-proxy": 0.3
+          },
+          "verdict": "BREACH",
+          "breach_streak": 8
+        },
+        {
+          "tick": 9,
+          "duration_sec": 10.61,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 18.01,
+            "bulk": 75.42,
+            "total": 93.42
+          },
+          "admitted_rps": {
+            "nominal": 11.88,
+            "bulk": 50.25,
+            "total": 62.13
+          },
+          "completed_rps": {
+            "nominal": 11.88,
+            "bulk": 50.25,
+            "total": 62.13
+          },
+          "http_429_counts": {
+            "nominal": 65,
+            "bulk": 267,
+            "total": 332
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.6597,
+          "p50_ms": 906.93,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 540.31,
+          "order_self_time_p95_ms": 38.89,
+          "service_cpu_percent": {
+            "inventory-service": 9.0,
+            "payment-service": 7.7,
+            "order-service": 95.9,
+            "gateway": 58.6,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 9
+        },
+        {
+          "tick": 10,
+          "duration_sec": 10.59,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 20.59,
+            "bulk": 73.09,
+            "total": 93.68
+          },
+          "admitted_rps": {
+            "nominal": 11.33,
+            "bulk": 40.61,
+            "total": 51.94
+          },
+          "completed_rps": {
+            "nominal": 11.33,
+            "bulk": 40.61,
+            "total": 51.94
+          },
+          "http_429_counts": {
+            "nominal": 98,
+            "bulk": 344,
+            "total": 442
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5505,
+          "p50_ms": 1479.06,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 702.16,
+          "order_self_time_p95_ms": 50.67,
+          "service_cpu_percent": {
+            "inventory-service": 5.5,
+            "payment-service": 5.6,
+            "order-service": 94.8,
+            "gateway": 51.6,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 10
+        },
+        {
+          "tick": 11,
+          "duration_sec": 10.63,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.09,
+            "bulk": 73.92,
+            "total": 93.01
+          },
+          "admitted_rps": {
+            "nominal": 11.1,
+            "bulk": 39.12,
+            "total": 50.22
+          },
+          "completed_rps": {
+            "nominal": 11.1,
+            "bulk": 39.12,
+            "total": 50.22
+          },
+          "http_429_counts": {
+            "nominal": 85,
+            "bulk": 370,
+            "total": 455
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5813,
+          "p50_ms": 1233.4,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 685.32,
+          "order_self_time_p95_ms": 50.45,
+          "service_cpu_percent": {
+            "inventory-service": 7.1,
+            "payment-service": 5.0,
+            "order-service": 95.9,
+            "gateway": 55.7,
+            "docker-proxy": 0.1
+          },
+          "verdict": "BREACH",
+          "breach_streak": 11
+        },
+        {
+          "tick": 12,
+          "duration_sec": 10.65,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 80.0,
+            "total": 100.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.63,
+            "bulk": 73.44,
+            "total": 93.07
+          },
+          "admitted_rps": {
+            "nominal": 11.55,
+            "bulk": 44.8,
+            "total": 56.35
+          },
+          "completed_rps": {
+            "nominal": 11.55,
+            "bulk": 44.8,
+            "total": 56.35
+          },
+          "http_429_counts": {
+            "nominal": 86,
+            "bulk": 305,
+            "total": 391
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 0.5885,
+          "p50_ms": 1084.08,
+          "p90_ms": 3000.0,
+          "p95_ms": 3000.0,
+          "p99_ms": 3000.0,
+          "order_queue_wait_p95_ms": 590.61,
+          "order_self_time_p95_ms": 41.67,
+          "service_cpu_percent": {
+            "inventory-service": 6.7,
+            "payment-service": 8.2,
+            "order-service": 96.7,
+            "gateway": 54.1,
+            "docker-proxy": 0.6
+          },
+          "verdict": "BREACH",
+          "breach_streak": 12
+        }
+      ]
+    }
+  },
+  "part_4_throttled_protection": {
+    "excess_bulk_rps": 75.0,
+    "config_total_rps": 100.0,
+    "achieved_total_rps_mean": 99.17,
+    "limiter_enabled": true,
+    "throttle_rps": 10.0,
+    "outcome": "PASS",
+    "ticks_evaluated": 8,
+    "sustained_breach": false,
+    "final_breach_streak": 0,
+    "tick_history": [
+      {
+        "tick": 1,
+        "duration_sec": 10.09,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 22.7,
+          "bulk": 76.41,
+          "total": 99.11
+        },
+        "admitted_rps": {
+          "nominal": 22.7,
+          "bulk": 10.8,
+          "total": 33.5
+        },
+        "completed_rps": {
+          "nominal": 22.7,
+          "bulk": 10.8,
+          "total": 33.5
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 662,
+          "total": 662
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 102.9,
+        "p90_ms": 120.07,
+        "p95_ms": 129.54,
+        "p99_ms": 141.42,
+        "order_queue_wait_p95_ms": 0.03,
+        "order_self_time_p95_ms": 22.34,
+        "service_cpu_percent": {
+          "inventory-service": 7.8,
+          "payment-service": 7.5,
+          "order-service": 32.3,
+          "gateway": 24.9,
+          "docker-proxy": 5.5
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      },
+      {
+        "tick": 2,
+        "duration_sec": 10.06,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 20.27,
+          "bulk": 78.52,
+          "total": 98.79
+        },
+        "admitted_rps": {
+          "nominal": 20.27,
+          "bulk": 10.04,
+          "total": 30.31
+        },
+        "completed_rps": {
+          "nominal": 20.27,
+          "bulk": 10.04,
+          "total": 30.31
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 689,
+          "total": 689
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 104.63,
+        "p90_ms": 135.25,
+        "p95_ms": 143.99,
+        "p99_ms": 257.61,
+        "order_queue_wait_p95_ms": 0.03,
+        "order_self_time_p95_ms": 23.3,
+        "service_cpu_percent": {
+          "inventory-service": 4.0,
+          "payment-service": 4.2,
+          "order-service": 43.2,
+          "gateway": 29.0,
+          "docker-proxy": 0.3
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      },
+      {
+        "tick": 3,
+        "duration_sec": 10.05,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 18.51,
+          "bulk": 81.0,
+          "total": 99.5
+        },
+        "admitted_rps": {
+          "nominal": 18.51,
+          "bulk": 10.05,
+          "total": 28.56
+        },
+        "completed_rps": {
+          "nominal": 18.51,
+          "bulk": 10.05,
+          "total": 28.56
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 713,
+          "total": 713
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 105.67,
+        "p90_ms": 119.31,
+        "p95_ms": 122.06,
+        "p99_ms": 130.38,
+        "order_queue_wait_p95_ms": 0.02,
+        "order_self_time_p95_ms": 23.57,
+        "service_cpu_percent": {
+          "inventory-service": 7.0,
+          "payment-service": 5.6,
+          "order-service": 39.8,
+          "gateway": 25.6,
+          "docker-proxy": 0.6
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      },
+      {
+        "tick": 4,
+        "duration_sec": 10.1,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 19.99,
+          "bulk": 78.98,
+          "total": 98.97
+        },
+        "admitted_rps": {
+          "nominal": 19.99,
+          "bulk": 9.9,
+          "total": 29.89
+        },
+        "completed_rps": {
+          "nominal": 19.99,
+          "bulk": 9.9,
+          "total": 29.89
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 698,
+          "total": 698
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 106.12,
+        "p90_ms": 124.56,
+        "p95_ms": 140.37,
+        "p99_ms": 216.41,
+        "order_queue_wait_p95_ms": 0.03,
+        "order_self_time_p95_ms": 23.59,
+        "service_cpu_percent": {
+          "inventory-service": 3.6,
+          "payment-service": 3.2,
+          "order-service": 25.4,
+          "gateway": 26.0,
+          "docker-proxy": 0.0
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      },
+      {
+        "tick": 5,
+        "duration_sec": 10.06,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 19.78,
+          "bulk": 79.52,
+          "total": 99.3
+        },
+        "admitted_rps": {
+          "nominal": 19.78,
+          "bulk": 10.04,
+          "total": 29.82
+        },
+        "completed_rps": {
+          "nominal": 19.78,
+          "bulk": 10.04,
+          "total": 29.82
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 699,
+          "total": 699
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 104.45,
+        "p90_ms": 128.28,
+        "p95_ms": 133.81,
+        "p99_ms": 141.36,
+        "order_queue_wait_p95_ms": 0.03,
+        "order_self_time_p95_ms": 23.21,
+        "service_cpu_percent": {
+          "inventory-service": 4.3,
+          "payment-service": 4.8,
+          "order-service": 37.4,
+          "gateway": 24.5,
+          "docker-proxy": 0.8
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      },
+      {
+        "tick": 6,
+        "duration_sec": 10.08,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 22.22,
+          "bulk": 76.97,
+          "total": 99.18
+        },
+        "admitted_rps": {
+          "nominal": 22.22,
+          "bulk": 10.02,
+          "total": 32.23
+        },
+        "completed_rps": {
+          "nominal": 22.22,
+          "bulk": 10.02,
+          "total": 32.23
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 675,
+          "total": 675
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 103.67,
+        "p90_ms": 119.16,
+        "p95_ms": 123.06,
+        "p99_ms": 133.85,
+        "order_queue_wait_p95_ms": 0.02,
+        "order_self_time_p95_ms": 22.91,
+        "service_cpu_percent": {
+          "inventory-service": 2.5,
+          "payment-service": 3.7,
+          "order-service": 38.6,
+          "gateway": 30.7,
+          "docker-proxy": 0.0
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      },
+      {
+        "tick": 7,
+        "duration_sec": 10.05,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 19.79,
+          "bulk": 79.67,
+          "total": 99.46
+        },
+        "admitted_rps": {
+          "nominal": 19.79,
+          "bulk": 10.05,
+          "total": 29.84
+        },
+        "completed_rps": {
+          "nominal": 19.79,
+          "bulk": 10.05,
+          "total": 29.84
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 700,
+          "total": 700
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 106.5,
+        "p90_ms": 132.79,
+        "p95_ms": 143.65,
+        "p99_ms": 237.28,
+        "order_queue_wait_p95_ms": 0.03,
+        "order_self_time_p95_ms": 23.53,
+        "service_cpu_percent": {
+          "inventory-service": 6.1,
+          "payment-service": 6.8,
+          "order-service": 40.4,
+          "gateway": 25.0,
+          "docker-proxy": 0.3
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      },
+      {
+        "tick": 8,
+        "duration_sec": 10.1,
+        "configured_rps": {
+          "nominal": 20.0,
+          "bulk": 80.0,
+          "total": 100.0
+        },
+        "achieved_offered_rps": {
+          "nominal": 22.38,
+          "bulk": 76.65,
+          "total": 99.04
+        },
+        "admitted_rps": {
+          "nominal": 22.38,
+          "bulk": 10.0,
+          "total": 32.39
+        },
+        "completed_rps": {
+          "nominal": 22.38,
+          "bulk": 10.0,
+          "total": 32.39
+        },
+        "http_429_counts": {
+          "nominal": 0,
+          "bulk": 673,
+          "total": 673
+        },
+        "defect_ratio_r": 0.0,
+        "goodput_G": 1.0,
+        "p50_ms": 103.48,
+        "p90_ms": 120.51,
+        "p95_ms": 125.01,
+        "p99_ms": 137.53,
+        "order_queue_wait_p95_ms": 0.03,
+        "order_self_time_p95_ms": 22.38,
+        "service_cpu_percent": {
+          "inventory-service": 4.0,
+          "payment-service": 5.4,
+          "order-service": 35.6,
+          "gateway": 23.7,
+          "docker-proxy": 0.2
+        },
+        "verdict": "CLEAN",
+        "breach_streak": 0
+      }
+    ]
+  },
+  "s_star_calibration": {
+    "deterministic_envelope_excess_rps": [
+      35.0,
+      75.0
+    ],
+    "transition_trial_60_outcome": "PASS",
+    "s_pass_excess_rps": 60.0,
+    "s_fail_excess_rps": 63.75,
+    "uncertainty_interval_excess_rps": [
+      60.0,
+      63.75
+    ],
+    "delta_excess_rps": 3.75,
+    "s_star_point_estimate_excess_rps": 61.88,
+    "total_achieved_rps_at_s_star": 92.5,
+    "f_eff_point_estimate": 0.8251,
+    "f_eff_confidence_interval": [
+      0.8,
+      0.85
+    ],
+    "allowed_f_eff_range": [
+      0.4,
+      0.55
+    ],
+    "f_eff_in_range": false,
+    "contingency_ruling": {
+      "clause": "TDS \u00a78.1: If f_eff falls outside [0.40, 0.55], surge ramp is declared infeasible via RFC, running step-only.",
+      "ruling": "CONFIRMED_INFEASIBLE",
+      "evidence": "Converged empirical bracket [60.00, 63.75] excess RPS yields f_eff in [0.800, 0.850] (midpoint 0.825), strictly exceeding 0.55.",
+      "consequence": "Surge ramp mode is eliminated and replaced with step-only mode via RFC. Net Averted Breaches gate reduces to worker lock alone (~4-5 eligible pairs across Val+Test, pre-registered as descriptive reporting)."
+    },
+    "s_star_midpoint_estimate_excess_rps": 61.88,
+    "total_configured_rps_at_midpoint": 86.88,
+    "measured_nominal_semaphore_hold_mean_ms": 86.99,
+    "measured_nominal_implied_capacity_rps": 229.91
+  },
+  "s4_r2_narrowing_and_semaphore": {
+    "nominal_baseline_trial": {
+      "excess_bulk_rps": 0.0,
+      "config_total_rps": 25.0,
+      "achieved_total_rps_mean": 24.82,
+      "limiter_enabled": false,
+      "throttle_rps": 0.0,
+      "outcome": "PASS",
+      "ticks_evaluated": 3,
+      "sustained_breach": false,
+      "final_breach_streak": 0,
+      "tick_history": [
+        {
+          "tick": 1,
+          "duration_sec": 10.07,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 5.0,
+            "total": 25.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.36,
+            "bulk": 5.46,
+            "total": 24.82
+          },
+          "admitted_rps": {
+            "nominal": 19.36,
+            "bulk": 5.46,
+            "total": 24.82
+          },
+          "completed_rps": {
+            "nominal": 19.36,
+            "bulk": 5.46,
+            "total": 24.82
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 106.55,
+          "p90_ms": 117.84,
+          "p95_ms": 122.32,
+          "p99_ms": 134.28,
+          "order_queue_wait_p95_ms": 0.03,
+          "order_self_time_p95_ms": 22.92,
+          "order_semaphore_hold_mean_ms": 86.72,
+          "order_semaphore_hold_p95_ms": 101.41,
+          "implied_order_capacity_rps": 230.62,
+          "service_cpu_percent": {
+            "inventory-service": 9.3,
+            "payment-service": 9.0,
+            "order-service": 35.6,
+            "gateway": 25.1,
+            "docker-proxy": 5.5
+          },
+          "service_rss_mb": {
+            "inventory-service": 55.53,
+            "payment-service": 58.88,
+            "order-service": 66.26,
+            "gateway": 66.04,
+            "docker-proxy": 58.78
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 2,
+          "duration_sec": 10.07,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 5.0,
+            "total": 25.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.57,
+            "bulk": 5.26,
+            "total": 24.83
+          },
+          "admitted_rps": {
+            "nominal": 19.57,
+            "bulk": 5.26,
+            "total": 24.83
+          },
+          "completed_rps": {
+            "nominal": 19.57,
+            "bulk": 5.26,
+            "total": 24.83
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 106.34,
+          "p90_ms": 121.97,
+          "p95_ms": 129.65,
+          "p99_ms": 167.46,
+          "order_queue_wait_p95_ms": 0.03,
+          "order_self_time_p95_ms": 23.11,
+          "order_semaphore_hold_mean_ms": 87.35,
+          "order_semaphore_hold_p95_ms": 100.84,
+          "implied_order_capacity_rps": 228.96,
+          "service_cpu_percent": {
+            "inventory-service": 5.1,
+            "payment-service": 3.9,
+            "order-service": 37.4,
+            "gateway": 24.5,
+            "docker-proxy": 0.3
+          },
+          "service_rss_mb": {
+            "inventory-service": 55.53,
+            "payment-service": 58.95,
+            "order-service": 66.28,
+            "gateway": 66.14,
+            "docker-proxy": 58.78
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        },
+        {
+          "tick": 3,
+          "duration_sec": 10.08,
+          "configured_rps": {
+            "nominal": 20.0,
+            "bulk": 5.0,
+            "total": 25.0
+          },
+          "achieved_offered_rps": {
+            "nominal": 19.84,
+            "bulk": 4.96,
+            "total": 24.8
+          },
+          "admitted_rps": {
+            "nominal": 19.84,
+            "bulk": 4.96,
+            "total": 24.8
+          },
+          "completed_rps": {
+            "nominal": 19.84,
+            "bulk": 4.96,
+            "total": 24.8
+          },
+          "http_429_counts": {
+            "nominal": 0,
+            "bulk": 0,
+            "total": 0
+          },
+          "defect_ratio_r": 0.0,
+          "goodput_G": 1.0,
+          "p50_ms": 98.67,
+          "p90_ms": 113.24,
+          "p95_ms": 115.39,
+          "p99_ms": 120.84,
+          "order_queue_wait_p95_ms": 0.03,
+          "order_self_time_p95_ms": 24.83,
+          "order_semaphore_hold_mean_ms": 86.89,
+          "order_semaphore_hold_p95_ms": 97.63,
+          "implied_order_capacity_rps": 230.19,
+          "service_cpu_percent": {
+            "inventory-service": 3.9,
+            "payment-service": 5.7,
+            "order-service": 33.6,
+            "gateway": 18.4,
+            "docker-proxy": 0.2
+          },
+          "service_rss_mb": {
+            "inventory-service": 55.53,
+            "payment-service": 58.95,
+            "order-service": 66.32,
+            "gateway": 66.17,
+            "docker-proxy": 58.78
+          },
+          "verdict": "CLEAN",
+          "breach_streak": 0
+        }
+      ]
+    },
+    "nominal_semaphore_hold_mean_ms": 86.99,
+    "nominal_implied_capacity_rps": 229.91,
+    "nominal_service_rss_mb": {
+      "inventory-service": 55.53,
+      "payment-service": 58.95,
+      "order-service": 66.32,
+      "gateway": 66.17,
+      "docker-proxy": 58.78
+    },
+    "narrowing_trials": [
+      {
+        "excess_bulk_rps": 67.5,
+        "config_total_rps": 92.5,
+        "achieved_total_rps_mean": 84.54,
+        "limiter_enabled": false,
+        "throttle_rps": 0.0,
+        "outcome": "FAIL",
+        "ticks_evaluated": 12,
+        "sustained_breach": true,
+        "final_breach_streak": 12,
+        "tick_history": [
+          {
+            "tick": 1,
+            "duration_sec": 10.88,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.46,
+              "bulk": 67.54,
+              "total": 85.0
+            },
+            "admitted_rps": {
+              "nominal": 8.09,
+              "bulk": 32.35,
+              "total": 40.43
+            },
+            "completed_rps": {
+              "nominal": 8.09,
+              "bulk": 32.35,
+              "total": 40.43
+            },
+            "http_429_counts": {
+              "nominal": 102,
+              "bulk": 383,
+              "total": 485
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4632,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 731.75,
+            "order_self_time_p95_ms": 58.24,
+            "order_semaphore_hold_mean_ms": 469.75,
+            "order_semaphore_hold_p95_ms": 931.92,
+            "implied_order_capacity_rps": 42.58,
+            "service_cpu_percent": {
+              "inventory-service": 10.1,
+              "payment-service": 9.0,
+              "order-service": 63.5,
+              "gateway": 41.1,
+              "docker-proxy": 5.5
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.88,
+              "payment-service": 59.44,
+              "order-service": 83.02,
+              "gateway": 93.54,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 1
+          },
+          {
+            "tick": 2,
+            "duration_sec": 11.14,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.32,
+              "bulk": 65.7,
+              "total": 83.03
+            },
+            "admitted_rps": {
+              "nominal": 7.9,
+              "bulk": 31.06,
+              "total": 38.96
+            },
+            "completed_rps": {
+              "nominal": 7.9,
+              "bulk": 31.06,
+              "total": 38.96
+            },
+            "http_429_counts": {
+              "nominal": 105,
+              "bulk": 386,
+              "total": 491
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.456,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 788.74,
+            "order_self_time_p95_ms": 54.54,
+            "order_semaphore_hold_mean_ms": 487.72,
+            "order_semaphore_hold_p95_ms": 1006.14,
+            "implied_order_capacity_rps": 41.01,
+            "service_cpu_percent": {
+              "inventory-service": 7.1,
+              "payment-service": 7.6,
+              "order-service": 97.6,
+              "gateway": 55.4,
+              "docker-proxy": 0.3
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.89,
+              "payment-service": 59.59,
+              "order-service": 97.98,
+              "gateway": 95.07,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 2
+          },
+          {
+            "tick": 3,
+            "duration_sec": 11.01,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.99,
+              "bulk": 65.42,
+              "total": 83.41
+            },
+            "admitted_rps": {
+              "nominal": 8.09,
+              "bulk": 30.98,
+              "total": 39.07
+            },
+            "completed_rps": {
+              "nominal": 8.09,
+              "bulk": 30.98,
+              "total": 39.07
+            },
+            "http_429_counts": {
+              "nominal": 109,
+              "bulk": 379,
+              "total": 488
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4495,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 780.0,
+            "order_self_time_p95_ms": 56.13,
+            "order_semaphore_hold_mean_ms": 486.41,
+            "order_semaphore_hold_p95_ms": 925.29,
+            "implied_order_capacity_rps": 41.12,
+            "service_cpu_percent": {
+              "inventory-service": 5.8,
+              "payment-service": 6.8,
+              "order-service": 97.5,
+              "gateway": 57.6,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.89,
+              "payment-service": 59.6,
+              "order-service": 97.0,
+              "gateway": 89.81,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 3
+          },
+          {
+            "tick": 4,
+            "duration_sec": 10.89,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 19.47,
+              "bulk": 65.49,
+              "total": 84.96
+            },
+            "admitted_rps": {
+              "nominal": 9.83,
+              "bulk": 30.49,
+              "total": 40.32
+            },
+            "completed_rps": {
+              "nominal": 9.83,
+              "bulk": 30.49,
+              "total": 40.32
+            },
+            "http_429_counts": {
+              "nominal": 105,
+              "bulk": 381,
+              "total": 486
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.5047,
+            "p50_ms": 1936.55,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 745.58,
+            "order_self_time_p95_ms": 54.85,
+            "order_semaphore_hold_mean_ms": 472.1,
+            "order_semaphore_hold_p95_ms": 894.22,
+            "implied_order_capacity_rps": 42.36,
+            "service_cpu_percent": {
+              "inventory-service": 6.7,
+              "payment-service": 7.2,
+              "order-service": 98.0,
+              "gateway": 60.8,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.9,
+              "payment-service": 59.6,
+              "order-service": 84.96,
+              "gateway": 100.95,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 4
+          },
+          {
+            "tick": 5,
+            "duration_sec": 10.92,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 19.05,
+              "bulk": 65.68,
+              "total": 84.73
+            },
+            "admitted_rps": {
+              "nominal": 9.62,
+              "bulk": 30.96,
+              "total": 40.58
+            },
+            "completed_rps": {
+              "nominal": 9.62,
+              "bulk": 30.78,
+              "total": 40.4
+            },
+            "http_429_counts": {
+              "nominal": 103,
+              "bulk": 379,
+              "total": 482
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.5048,
+            "p50_ms": 2022.13,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 730.54,
+            "order_self_time_p95_ms": 56.98,
+            "order_semaphore_hold_mean_ms": 462.39,
+            "order_semaphore_hold_p95_ms": 891.73,
+            "implied_order_capacity_rps": 43.25,
+            "service_cpu_percent": {
+              "inventory-service": 7.9,
+              "payment-service": 6.0,
+              "order-service": 97.3,
+              "gateway": 57.2,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.86,
+              "payment-service": 59.92,
+              "order-service": 86.86,
+              "gateway": 102.84,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 5
+          },
+          {
+            "tick": 6,
+            "duration_sec": 10.86,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 18.96,
+              "bulk": 66.19,
+              "total": 85.15
+            },
+            "admitted_rps": {
+              "nominal": 9.39,
+              "bulk": 31.67,
+              "total": 41.06
+            },
+            "completed_rps": {
+              "nominal": 9.39,
+              "bulk": 31.57,
+              "total": 40.96
+            },
+            "http_429_counts": {
+              "nominal": 104,
+              "bulk": 375,
+              "total": 479
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4951,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 742.98,
+            "order_self_time_p95_ms": 56.2,
+            "order_semaphore_hold_mean_ms": 458.28,
+            "order_semaphore_hold_p95_ms": 878.8,
+            "implied_order_capacity_rps": 43.64,
+            "service_cpu_percent": {
+              "inventory-service": 5.5,
+              "payment-service": 6.6,
+              "order-service": 97.5,
+              "gateway": 59.2,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.86,
+              "payment-service": 59.92,
+              "order-service": 102.02,
+              "gateway": 115.0,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 6
+          },
+          {
+            "tick": 7,
+            "duration_sec": 10.98,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.94,
+              "bulk": 66.2,
+              "total": 84.14
+            },
+            "admitted_rps": {
+              "nominal": 8.47,
+              "bulk": 31.23,
+              "total": 39.7
+            },
+            "completed_rps": {
+              "nominal": 8.47,
+              "bulk": 31.23,
+              "total": 39.7
+            },
+            "http_429_counts": {
+              "nominal": 104,
+              "bulk": 384,
+              "total": 488
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4721,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 781.65,
+            "order_self_time_p95_ms": 54.64,
+            "order_semaphore_hold_mean_ms": 481.33,
+            "order_semaphore_hold_p95_ms": 958.81,
+            "implied_order_capacity_rps": 41.55,
+            "service_cpu_percent": {
+              "inventory-service": 10.0,
+              "payment-service": 7.0,
+              "order-service": 97.7,
+              "gateway": 55.6,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.93,
+              "payment-service": 59.92,
+              "order-service": 102.66,
+              "gateway": 127.36,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 7
+          },
+          {
+            "tick": 8,
+            "duration_sec": 10.95,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.9,
+              "bulk": 66.58,
+              "total": 84.48
+            },
+            "admitted_rps": {
+              "nominal": 8.4,
+              "bulk": 31.88,
+              "total": 40.28
+            },
+            "completed_rps": {
+              "nominal": 8.4,
+              "bulk": 31.69,
+              "total": 40.1
+            },
+            "http_429_counts": {
+              "nominal": 104,
+              "bulk": 380,
+              "total": 484
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4694,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 747.59,
+            "order_self_time_p95_ms": 51.6,
+            "order_semaphore_hold_mean_ms": 464.08,
+            "order_semaphore_hold_p95_ms": 907.51,
+            "implied_order_capacity_rps": 43.1,
+            "service_cpu_percent": {
+              "inventory-service": 6.6,
+              "payment-service": 7.0,
+              "order-service": 97.7,
+              "gateway": 58.3,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.93,
+              "payment-service": 60.05,
+              "order-service": 107.09,
+              "gateway": 91.49,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 8
+          },
+          {
+            "tick": 9,
+            "duration_sec": 10.9,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 20.1,
+              "bulk": 64.8,
+              "total": 84.9
+            },
+            "admitted_rps": {
+              "nominal": 10.1,
+              "bulk": 31.3,
+              "total": 41.39
+            },
+            "completed_rps": {
+              "nominal": 10.1,
+              "bulk": 31.3,
+              "total": 41.39
+            },
+            "http_429_counts": {
+              "nominal": 109,
+              "bulk": 365,
+              "total": 474
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.5023,
+            "p50_ms": 1937.36,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 729.33,
+            "order_self_time_p95_ms": 53.68,
+            "order_semaphore_hold_mean_ms": 458.52,
+            "order_semaphore_hold_p95_ms": 867.37,
+            "implied_order_capacity_rps": 43.62,
+            "service_cpu_percent": {
+              "inventory-service": 5.6,
+              "payment-service": 7.6,
+              "order-service": 97.3,
+              "gateway": 56.2,
+              "docker-proxy": 0.0
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.0,
+              "payment-service": 60.06,
+              "order-service": 119.88,
+              "gateway": 101.81,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 9
+          },
+          {
+            "tick": 10,
+            "duration_sec": 10.93,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 18.3,
+              "bulk": 66.33,
+              "total": 84.63
+            },
+            "admitted_rps": {
+              "nominal": 7.32,
+              "bulk": 32.57,
+              "total": 39.89
+            },
+            "completed_rps": {
+              "nominal": 7.32,
+              "bulk": 32.57,
+              "total": 39.89
+            },
+            "http_429_counts": {
+              "nominal": 120,
+              "bulk": 369,
+              "total": 489
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 783.39,
+            "order_self_time_p95_ms": 54.19,
+            "order_semaphore_hold_mean_ms": 476.61,
+            "order_semaphore_hold_p95_ms": 894.16,
+            "implied_order_capacity_rps": 41.96,
+            "service_cpu_percent": {
+              "inventory-service": 7.0,
+              "payment-service": 6.4,
+              "order-service": 97.7,
+              "gateway": 57.4,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.07,
+              "payment-service": 60.06,
+              "order-service": 85.4,
+              "gateway": 111.8,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 10
+          },
+          {
+            "tick": 11,
+            "duration_sec": 10.86,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 19.06,
+              "bulk": 66.13,
+              "total": 85.19
+            },
+            "admitted_rps": {
+              "nominal": 8.84,
+              "bulk": 31.5,
+              "total": 40.34
+            },
+            "completed_rps": {
+              "nominal": 8.84,
+              "bulk": 31.5,
+              "total": 40.34
+            },
+            "http_429_counts": {
+              "nominal": 111,
+              "bulk": 376,
+              "total": 487
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4638,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 743.46,
+            "order_self_time_p95_ms": 53.94,
+            "order_semaphore_hold_mean_ms": 471.5,
+            "order_semaphore_hold_p95_ms": 939.57,
+            "implied_order_capacity_rps": 42.42,
+            "service_cpu_percent": {
+              "inventory-service": 5.3,
+              "payment-service": 5.8,
+              "order-service": 97.4,
+              "gateway": 59.8,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.22,
+              "payment-service": 60.05,
+              "order-service": 88.81,
+              "gateway": 114.43,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 11
+          },
+          {
+            "tick": 12,
+            "duration_sec": 10.91,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 72.5,
+              "total": 92.5
+            },
+            "achieved_offered_rps": {
+              "nominal": 19.99,
+              "bulk": 64.83,
+              "total": 84.82
+            },
+            "admitted_rps": {
+              "nominal": 9.35,
+              "bulk": 30.17,
+              "total": 39.52
+            },
+            "completed_rps": {
+              "nominal": 9.35,
+              "bulk": 30.17,
+              "total": 39.52
+            },
+            "http_429_counts": {
+              "nominal": 116,
+              "bulk": 378,
+              "total": 494
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4679,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 771.55,
+            "order_self_time_p95_ms": 53.24,
+            "order_semaphore_hold_mean_ms": 482.08,
+            "order_semaphore_hold_p95_ms": 970.06,
+            "implied_order_capacity_rps": 41.49,
+            "service_cpu_percent": {
+              "inventory-service": 5.9,
+              "payment-service": 7.2,
+              "order-service": 97.0,
+              "gateway": 60.0,
+              "docker-proxy": 0.3
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.2,
+              "payment-service": 60.02,
+              "order-service": 101.24,
+              "gateway": 88.8,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 12
+          }
+        ]
+      },
+      {
+        "excess_bulk_rps": 63.75,
+        "config_total_rps": 88.75,
+        "achieved_total_rps_mean": 80.95,
+        "limiter_enabled": false,
+        "throttle_rps": 0.0,
+        "outcome": "FAIL",
+        "ticks_evaluated": 12,
+        "sustained_breach": true,
+        "final_breach_streak": 12,
+        "tick_history": [
+          {
+            "tick": 1,
+            "duration_sec": 10.88,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 18.47,
+              "bulk": 63.12,
+              "total": 81.59
+            },
+            "admitted_rps": {
+              "nominal": 9.37,
+              "bulk": 31.88,
+              "total": 41.26
+            },
+            "completed_rps": {
+              "nominal": 9.37,
+              "bulk": 31.79,
+              "total": 41.16
+            },
+            "http_429_counts": {
+              "nominal": 99,
+              "bulk": 340,
+              "total": 439
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.5075,
+            "p50_ms": 2000.06,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 732.0,
+            "order_self_time_p95_ms": 54.2,
+            "order_semaphore_hold_mean_ms": 456.37,
+            "order_semaphore_hold_p95_ms": 892.9,
+            "implied_order_capacity_rps": 43.82,
+            "service_cpu_percent": {
+              "inventory-service": 9.2,
+              "payment-service": 9.7,
+              "order-service": 63.6,
+              "gateway": 41.1,
+              "docker-proxy": 5.3
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.7,
+              "payment-service": 59.07,
+              "order-service": 83.44,
+              "gateway": 91.98,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 1
+          },
+          {
+            "tick": 2,
+            "duration_sec": 10.96,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 16.69,
+              "bulk": 64.22,
+              "total": 80.91
+            },
+            "admitted_rps": {
+              "nominal": 8.3,
+              "bulk": 32.29,
+              "total": 40.59
+            },
+            "completed_rps": {
+              "nominal": 8.3,
+              "bulk": 32.29,
+              "total": 40.59
+            },
+            "http_429_counts": {
+              "nominal": 92,
+              "bulk": 350,
+              "total": 442
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4973,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 786.05,
+            "order_self_time_p95_ms": 53.65,
+            "order_semaphore_hold_mean_ms": 468.03,
+            "order_semaphore_hold_p95_ms": 925.17,
+            "implied_order_capacity_rps": 42.73,
+            "service_cpu_percent": {
+              "inventory-service": 5.7,
+              "payment-service": 7.1,
+              "order-service": 96.5,
+              "gateway": 55.8,
+              "docker-proxy": 0.0
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.77,
+              "payment-service": 59.07,
+              "order-service": 87.36,
+              "gateway": 93.8,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 2
+          },
+          {
+            "tick": 3,
+            "duration_sec": 10.87,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.75,
+              "bulk": 63.93,
+              "total": 81.69
+            },
+            "admitted_rps": {
+              "nominal": 9.11,
+              "bulk": 32.29,
+              "total": 41.4
+            },
+            "completed_rps": {
+              "nominal": 9.11,
+              "bulk": 32.29,
+              "total": 41.4
+            },
+            "http_429_counts": {
+              "nominal": 94,
+              "bulk": 344,
+              "total": 438
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.513,
+            "p50_ms": 1657.44,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 718.57,
+            "order_self_time_p95_ms": 53.84,
+            "order_semaphore_hold_mean_ms": 458.8,
+            "order_semaphore_hold_p95_ms": 904.15,
+            "implied_order_capacity_rps": 43.59,
+            "service_cpu_percent": {
+              "inventory-service": 7.9,
+              "payment-service": 6.3,
+              "order-service": 97.8,
+              "gateway": 58.8,
+              "docker-proxy": 0.0
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.77,
+              "payment-service": 59.19,
+              "order-service": 102.67,
+              "gateway": 88.86,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 3
+          },
+          {
+            "tick": 4,
+            "duration_sec": 10.87,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.84,
+              "bulk": 63.82,
+              "total": 81.66
+            },
+            "admitted_rps": {
+              "nominal": 7.45,
+              "bulk": 32.74,
+              "total": 40.19
+            },
+            "completed_rps": {
+              "nominal": 7.45,
+              "bulk": 32.65,
+              "total": 40.1
+            },
+            "http_429_counts": {
+              "nominal": 113,
+              "bulk": 338,
+              "total": 451
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4175,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 732.31,
+            "order_self_time_p95_ms": 54.19,
+            "order_semaphore_hold_mean_ms": 467.63,
+            "order_semaphore_hold_p95_ms": 849.1,
+            "implied_order_capacity_rps": 42.77,
+            "service_cpu_percent": {
+              "inventory-service": 6.0,
+              "payment-service": 5.0,
+              "order-service": 97.1,
+              "gateway": 54.7,
+              "docker-proxy": 0.0
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.84,
+              "payment-service": 59.19,
+              "order-service": 86.59,
+              "gateway": 99.06,
+              "docker-proxy": 58.72
+            },
+            "verdict": "BREACH",
+            "breach_streak": 4
+          },
+          {
+            "tick": 5,
+            "duration_sec": 10.8,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.6,
+              "bulk": 64.66,
+              "total": 82.26
+            },
+            "admitted_rps": {
+              "nominal": 8.34,
+              "bulk": 31.4,
+              "total": 39.74
+            },
+            "completed_rps": {
+              "nominal": 8.34,
+              "bulk": 31.4,
+              "total": 39.74
+            },
+            "http_429_counts": {
+              "nominal": 100,
+              "bulk": 359,
+              "total": 459
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4737,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 770.25,
+            "order_self_time_p95_ms": 57.07,
+            "order_semaphore_hold_mean_ms": 479.83,
+            "order_semaphore_hold_p95_ms": 943.69,
+            "implied_order_capacity_rps": 41.68,
+            "service_cpu_percent": {
+              "inventory-service": 5.2,
+              "payment-service": 6.7,
+              "order-service": 96.5,
+              "gateway": 58.2,
+              "docker-proxy": 0.0
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.84,
+              "payment-service": 59.4,
+              "order-service": 87.11,
+              "gateway": 108.75,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 5
+          },
+          {
+            "tick": 6,
+            "duration_sec": 10.81,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.38,
+              "bulk": 64.73,
+              "total": 82.11
+            },
+            "admitted_rps": {
+              "nominal": 8.97,
+              "bulk": 32.36,
+              "total": 41.33
+            },
+            "completed_rps": {
+              "nominal": 8.97,
+              "bulk": 32.36,
+              "total": 41.33
+            },
+            "http_429_counts": {
+              "nominal": 91,
+              "bulk": 350,
+              "total": 441
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.516,
+            "p50_ms": 1677.92,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 748.81,
+            "order_self_time_p95_ms": 55.26,
+            "order_semaphore_hold_mean_ms": 457.84,
+            "order_semaphore_hold_p95_ms": 905.55,
+            "implied_order_capacity_rps": 43.68,
+            "service_cpu_percent": {
+              "inventory-service": 7.5,
+              "payment-service": 7.8,
+              "order-service": 97.3,
+              "gateway": 55.5,
+              "docker-proxy": 0.3
+            },
+            "service_rss_mb": {
+              "inventory-service": 55.98,
+              "payment-service": 59.47,
+              "order-service": 101.75,
+              "gateway": 109.31,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 6
+          },
+          {
+            "tick": 7,
+            "duration_sec": 11.02,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 16.87,
+              "bulk": 63.69,
+              "total": 80.56
+            },
+            "admitted_rps": {
+              "nominal": 9.07,
+              "bulk": 30.76,
+              "total": 39.83
+            },
+            "completed_rps": {
+              "nominal": 9.07,
+              "bulk": 30.76,
+              "total": 39.83
+            },
+            "http_429_counts": {
+              "nominal": 86,
+              "bulk": 363,
+              "total": 449
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.5376,
+            "p50_ms": 1550.2,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 757.04,
+            "order_self_time_p95_ms": 55.92,
+            "order_semaphore_hold_mean_ms": 477.13,
+            "order_semaphore_hold_p95_ms": 910.8,
+            "implied_order_capacity_rps": 41.92,
+            "service_cpu_percent": {
+              "inventory-service": 7.8,
+              "payment-service": 6.7,
+              "order-service": 96.6,
+              "gateway": 55.1,
+              "docker-proxy": 0.3
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.04,
+              "payment-service": 59.77,
+              "order-service": 102.21,
+              "gateway": 121.56,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 7
+          },
+          {
+            "tick": 8,
+            "duration_sec": 10.92,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 18.68,
+              "bulk": 62.63,
+              "total": 81.3
+            },
+            "admitted_rps": {
+              "nominal": 8.42,
+              "bulk": 31.86,
+              "total": 40.29
+            },
+            "completed_rps": {
+              "nominal": 8.42,
+              "bulk": 31.86,
+              "total": 40.29
+            },
+            "http_429_counts": {
+              "nominal": 112,
+              "bulk": 336,
+              "total": 448
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.451,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 730.18,
+            "order_self_time_p95_ms": 53.02,
+            "order_semaphore_hold_mean_ms": 471.31,
+            "order_semaphore_hold_p95_ms": 919.85,
+            "implied_order_capacity_rps": 42.44,
+            "service_cpu_percent": {
+              "inventory-service": 6.1,
+              "payment-service": 6.7,
+              "order-service": 97.1,
+              "gateway": 59.3,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.29,
+              "payment-service": 59.79,
+              "order-service": 106.63,
+              "gateway": 96.9,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 8
+          },
+          {
+            "tick": 9,
+            "duration_sec": 10.88,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 18.66,
+              "bulk": 62.86,
+              "total": 81.52
+            },
+            "admitted_rps": {
+              "nominal": 9.65,
+              "bulk": 30.33,
+              "total": 39.98
+            },
+            "completed_rps": {
+              "nominal": 9.65,
+              "bulk": 30.33,
+              "total": 39.98
+            },
+            "http_429_counts": {
+              "nominal": 98,
+              "bulk": 354,
+              "total": 452
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.5172,
+            "p50_ms": 1817.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 765.94,
+            "order_self_time_p95_ms": 57.21,
+            "order_semaphore_hold_mean_ms": 475.68,
+            "order_semaphore_hold_p95_ms": 880.86,
+            "implied_order_capacity_rps": 42.04,
+            "service_cpu_percent": {
+              "inventory-service": 6.6,
+              "payment-service": 6.0,
+              "order-service": 96.9,
+              "gateway": 55.7,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.36,
+              "payment-service": 59.92,
+              "order-service": 118.41,
+              "gateway": 98.36,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 9
+          },
+          {
+            "tick": 10,
+            "duration_sec": 11.13,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.7,
+              "bulk": 58.93,
+              "total": 76.63
+            },
+            "admitted_rps": {
+              "nominal": 8.17,
+              "bulk": 29.11,
+              "total": 37.28
+            },
+            "completed_rps": {
+              "nominal": 8.17,
+              "bulk": 29.02,
+              "total": 37.19
+            },
+            "http_429_counts": {
+              "nominal": 106,
+              "bulk": 332,
+              "total": 438
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4619,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 1023.44,
+            "order_self_time_p95_ms": 56.98,
+            "order_semaphore_hold_mean_ms": 503.81,
+            "order_semaphore_hold_p95_ms": 981.44,
+            "implied_order_capacity_rps": 39.7,
+            "service_cpu_percent": {
+              "inventory-service": 7.3,
+              "payment-service": 7.6,
+              "order-service": 94.0,
+              "gateway": 52.8,
+              "docker-proxy": 0.0
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.42,
+              "payment-service": 59.93,
+              "order-service": 84.07,
+              "gateway": 108.36,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 10
+          },
+          {
+            "tick": 11,
+            "duration_sec": 10.96,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 18.15,
+              "bulk": 62.02,
+              "total": 80.17
+            },
+            "admitted_rps": {
+              "nominal": 8.94,
+              "bulk": 27.36,
+              "total": 36.3
+            },
+            "completed_rps": {
+              "nominal": 8.94,
+              "bulk": 27.27,
+              "total": 36.21
+            },
+            "http_429_counts": {
+              "nominal": 101,
+              "bulk": 380,
+              "total": 481
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4925,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 825.34,
+            "order_self_time_p95_ms": 62.52,
+            "order_semaphore_hold_mean_ms": 518.98,
+            "order_semaphore_hold_p95_ms": 1032.59,
+            "implied_order_capacity_rps": 38.54,
+            "service_cpu_percent": {
+              "inventory-service": 8.0,
+              "payment-service": 6.8,
+              "order-service": 94.3,
+              "gateway": 56.8,
+              "docker-proxy": 0.1
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.49,
+              "payment-service": 59.92,
+              "order-service": 97.44,
+              "gateway": 120.71,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 11
+          },
+          {
+            "tick": 12,
+            "duration_sec": 10.94,
+            "configured_rps": {
+              "nominal": 20.0,
+              "bulk": 68.75,
+              "total": 88.75
+            },
+            "achieved_offered_rps": {
+              "nominal": 17.18,
+              "bulk": 63.87,
+              "total": 81.04
+            },
+            "admitted_rps": {
+              "nominal": 7.04,
+              "bulk": 30.33,
+              "total": 37.37
+            },
+            "completed_rps": {
+              "nominal": 7.04,
+              "bulk": 30.33,
+              "total": 37.37
+            },
+            "http_429_counts": {
+              "nominal": 111,
+              "bulk": 367,
+              "total": 478
+            },
+            "defect_ratio_r": 0.0,
+            "goodput_G": 0.4096,
+            "p50_ms": 3000.0,
+            "p90_ms": 3000.0,
+            "p95_ms": 3000.0,
+            "p99_ms": 3000.0,
+            "order_queue_wait_p95_ms": 799.23,
+            "order_self_time_p95_ms": 59.5,
+            "order_semaphore_hold_mean_ms": 509.07,
+            "order_semaphore_hold_p95_ms": 954.13,
+            "implied_order_capacity_rps": 39.29,
+            "service_cpu_percent": {
+              "inventory-service": 9.0,
+              "payment-service": 7.3,
+              "order-service": 96.9,
+              "gateway": 58.8,
+              "docker-proxy": 0.3
+            },
+            "service_rss_mb": {
+              "inventory-service": 56.46,
+              "payment-service": 59.89,
+              "order-service": 94.81,
+              "gateway": 127.52,
+              "docker-proxy": 58.67
+            },
+            "verdict": "BREACH",
+            "breach_streak": 12
+          }
+        ]
+      }
+    ],
+    "measured_bracket_excess_rps": [
+      60.0,
+      63.75
+    ],
+    "uncertainty_width_rps": 3.75,
+    "midpoint_estimate_excess_rps": 61.88,
+    "f_eff_bracket": [
+      0.8,
+      0.85
+    ],
+    "f_eff_midpoint_estimate": 0.8251
+  }
+}

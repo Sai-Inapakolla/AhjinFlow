@@ -1,0 +1,97 @@
+version: '3.8'
+
+networks:
+  ahjin-bridge-0:
+    name: ahjin-bridge-0
+    driver: bridge
+
+services:
+  inventory-service:
+    build:
+      context: .
+      dockerfile: services/inventory/Dockerfile
+    container_name: inventory-service-0
+    ports:
+      - "8083:8083"
+    networks:
+      - ahjin-bridge-0
+    environment:
+      - AHJIN_INSTANCE_ID=0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: services/payment/Dockerfile
+    container_name: payment-service-0
+    ports:
+      - "8082:8082"
+    networks:
+      - ahjin-bridge-0
+    environment:
+      - AHJIN_INSTANCE_ID=0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+
+  order-service:
+    build:
+      context: .
+      dockerfile: services/order/Dockerfile
+    container_name: order-service-0
+    ports:
+      - "8081:8081"
+    networks:
+      - ahjin-bridge-0
+    environment:
+      - AHJIN_INSTANCE_ID=0
+      - PAYMENT_SERVICE_URL=http://payment-service:8082
+      - INVENTORY_SERVICE_URL=http://inventory-service:8083
+    depends_on:
+      - payment-service
+      - inventory-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    container_name: gateway-0
+    ports:
+      - "8080:8080"
+    networks:
+      - ahjin-bridge-0
+    environment:
+      - AHJIN_INSTANCE_ID=0
+      - ORDER_SERVICE_URL=http://order-service:8081
+    depends_on:
+      - order-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+
+  docker-proxy:
+    build:
+      context: .
+      dockerfile: platform_core/proxy/Dockerfile
+    container_name: docker-proxy-0
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - ahjin-bridge-0
+    environment:
+      - AHJIN_INSTANCE_ID=0

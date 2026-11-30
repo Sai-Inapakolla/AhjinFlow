@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "spike": "S6",
+  "generated_utc": "2026-11-25T08:45:47.129392+00:00",
+  "interpreter": "C:\\Users\\Lenovo\\AppData\\Local\\Python\\bin\\python.exe",
+  "m1_immutable_verification": {
+    "calibration_s4_results.json": {
+      "sha256": "b2349236fd10f266779c2da323b80b0492bb156350ee3faa84e2a6f80b54b34d",
+      "unchanged": true
+    },
+    "calibration_s5_results.json": {
+      "sha256": "52a2102f80a750fd1913a3a3cf78413c91ad85d6999553e76d4b023cd02e9886",
+      "unchanged": true
+    }
+  },
+  "executions": [
+    {
+      "script": "orchestrator/verify_s6.py",
+      "log": "logs/verify_s6.log",
+      "exit_code": 0
+    },
+    {
+      "script": "orchestrator/runner.py",
+      "log": "logs/runner.log",
+      "exit_code": 0
+    },
+    {
+      "script": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch\\check_invariants.py",
+      "log": "logs/check_invariants.log",
+      "exit_code": 0
+    },
+    {
+      "script": "tests/test_crypto_security.py (+ pytest)",
+      "log": "logs/test_crypto_security.log",
+      "exit_code": 0
+    },
+    {
+      "script": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch\\simulate_audits.py",
+      "log": "logs/simulate_audits.log",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "relative_path": "logs/check_invariants.log",
+      "bytes": 2768,
+      "mtime_utc": "2026-11-25T08:45:02.114588+00:00",
+      "sha256": "edd5700ca73437c011c5736ad521a48ba06c049e64be230828e62eef23419ff7"
+    },
+    {
+      "relative_path": "logs/runner.log",
+      "bytes": 4128,
+      "mtime_utc": "2026-11-25T08:45:00.867322+00:00",
+      "sha256": "a9944804569cfa48a60464b0008422e53389418d04fb469f51108231075018b7"
+    },
+    {
+      "relative_path": "logs/services/docker-proxy.log",
+      "bytes": 3487,
+      "mtime_utc": "2026-11-25T08:43:56.188960+00:00",
+      "sha256": "c61f1d2b70ef8bd929e84ba20105d379913880031566649e4b9a25898aec9343"
+    },
+    {
+      "relative_path": "logs/services/gateway.log",
+      "bytes": 945,
+      "mtime_utc": "2026-11-25T08:41:52.006100+00:00",
+      "sha256": "656a4544162d89dcb217251c6f7f2012b484540163294cb70a9a20548c8afc7a"
+    },
+    {
+      "relative_path": "logs/services/inventory-service.log",
+      "bytes": 0,
+      "mtime_utc": "2026-11-25T08:41:16.413474+00:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "logs/services/order-service.log",
+      "bytes": 2253076,
+      "mtime_utc": "2026-11-25T08:44:33.310779+00:00",
+      "sha256": "3ddb1d91d6118daf868ef867b6cde9e766511d90ea17b8dc3847d2c0d10fd79c"
+    },
+    {
+      "relative_path": "logs/services/payment-service.log",
+      "bytes": 0,
+      "mtime_utc": "2026-11-25T08:41:16.432578+00:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "logs/simulate_audits.log",
+      "bytes": 4292,
+      "mtime_utc": "2026-11-25T08:45:11.909048+00:00",
+      "sha256": "5a38d76395bd9c3a70cdcbe80b3f7ba1d55ab76731bbe460ad3906811ea1cf8e"
+    },
+    {
+      "relative_path": "logs/test_crypto_security.log",
+      "bytes": 8864,
+      "mtime_utc": "2026-11-25T08:45:04.214069+00:00",
+      "sha256": "9281e838e472d90548aacbe5ca5bcb57fc92931e409555c46a9252fa2a41e111"
+    },
+    {
+      "relative_path": "logs/verify_s6.log",
+      "bytes": 5856,
+      "mtime_utc": "2026-11-25T08:44:46.578087+00:00",
+      "sha256": "ce85ccff8fcd94a0729b23680a9e486bd68076a4afcfe2b03e61805f8eaeb491"
+    },
+    {
+      "relative_path": "s6_verification_results.json",
+      "bytes": 16864,
+      "mtime_utc": "2026-11-25T08:44:46.576782+00:00",
+      "sha256": "98ad3642bf1ccd8b14e67941217bb709032b9efb082672f08de570f13d1082a6"
+    }
+  ]
+}

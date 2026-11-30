@@ -1,0 +1,24 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Camber/cloud upload bundles
+ahjinflow_camber*.zip
+
+# Logs & temporary scratch artifacts
+*.log
+*.tmp
+
+# S7 local/archived/partial/contended telemetry & unaccepted outputs
+dataset/archive/
+dataset/full/runs/
+dataset/full/quarantine/
+dataset/full/contended_evidence/
+dataset/full/s7_preflight_manifest.json
+dataset/full/ahjinflow_dataset.jsonl
+dataset/full/s7_acceptance_report.json
+dataset/full/SHA256SUMS.txt

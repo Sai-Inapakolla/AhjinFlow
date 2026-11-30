@@ -1,0 +1,12 @@
+fastapi>=0.115.0
+uvicorn>=0.30.0
+httpx>=0.27.0
+pydantic>=2.7.0
+cryptography>=42.0.0
+prometheus-client>=0.20.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+numpy>=1.26.0
+pyyaml>=6.0.0
+psutil>=5.9.0
+pytest>=8.0.0

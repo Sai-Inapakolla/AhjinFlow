@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "spike": "S4-R2",
+  "generated_utc": "2026-11-25T08:18:57.255881+00:00",
+  "source_tasks_dir": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks",
+  "source_scratch_dir": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch",
+  "root_artifact": {
+    "relative_path": "../../calibration_s4_results.json",
+    "bytes": 127826,
+    "mtime_utc": "2026-11-25T06:13:43.263422+00:00",
+    "sha256": "b2349236fd10f266779c2da323b80b0492bb156350ee3faa84e2a6f80b54b34d",
+    "immutable": true
+  },
+  "archived_files": [
+    {
+      "archive_path": "logs/task-699.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-699.log",
+      "category": "failed_trial",
+      "bytes": 2251,
+      "mtime_utc": "2026-11-24T07:05:43.934950+00:00",
+      "sha256": "60120b89b1989f199206db8be642fc4f0bf2c34629f775bf0cb8088e95ba92a9",
+      "summary": "S4 initial failed assertion: s=20 PASS (0/12), s=60 PASS (0/12) -> AssertionError: Initial upper bound s=60.0 did not fail!"
+    },
+    {
+      "archive_path": "logs/task-708.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-708.log",
+      "category": "probe",
+      "bytes": 636,
+      "mtime_utc": "2026-11-24T07:07:04.662527+00:00",
+      "sha256": "a50fe0f5c7a836fecd865892932e2e11f20af59ce7571cb26131fb061899d1db",
+      "summary": "S4 probe: 50-200 RPS sweep (150 RPS breached Nom P95=1482.4ms, 40 429s; 175-200 passed)"
+    },
+    {
+      "archive_path": "logs/task-714.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-714.log",
+      "category": "probe",
+      "bytes": 565,
+      "mtime_utc": "2026-11-24T07:08:39.095368+00:00",
+      "sha256": "056ca9cacd8d5063e65a5c79224dbfefd189e2470062a5cffa41c77d3abbefec",
+      "summary": "S4 probe: 110-150 RPS (excess 85-125) all PASS"
+    },
+    {
+      "archive_path": "logs/task-721.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-721.log",
+      "category": "probe",
+      "bytes": 500,
+      "mtime_utc": "2026-11-24T07:10:00.463184+00:00",
+      "sha256": "35b92fd2525f90f74abfa789d563956b4a999d914c948a34560b01f8cfb9cf37",
+      "summary": "S4 probe: 200-500 RPS (excess 175 PASS, 275-475 FAIL)"
+    },
+    {
+      "archive_path": "logs/task-728.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-728.log",
+      "category": "probe",
+      "bytes": 454,
+      "mtime_utc": "2026-11-24T07:11:16.097533+00:00",
+      "sha256": "5ecdc5f74544644972dc5b7fb7ee05ad02158c07220d1a2e95989a41cd9f6517",
+      "summary": "S4 probe (test_surge_capacity.py): 210-270 RPS (210 FAIL, 230-270 PASS)"
+    },
+    {
+      "archive_path": "logs/task-765.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-765.log",
+      "category": "superseded_run",
+      "bytes": 2712,
+      "mtime_utc": "2026-11-24T07:22:48.172501+00:00",
+      "sha256": "d9ca3b814b5e6e809d8a9f8f6ad01339e7db9b39fd05bea496ad38cfa5ecb981",
+      "summary": "S4 initial run (superseded by S4-R1): Group A s=30..175 PASS, s=275 FAIL (f_eff=3.000); Group B throttled PASS"
+    },
+    {
+      "archive_path": "logs/task-792.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-792.log",
+      "category": "probe",
+      "bytes": 737,
+      "mtime_utc": "2026-11-24T10:30:42.700675+00:00",
+      "sha256": "3b01416846b3f6a4dafea7aa741e39b3e8028e651794c4711d36107f31f45b55",
+      "summary": "S4-R1 probe (test_downstream_bottleneck.py): Direct Order Service 100-500 RPS (Achieved 62.6 -> 9.5 RPS, Q_wait 1222ms)"
+    },
+    {
+      "archive_path": "logs/task-799.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-799.log",
+      "category": "probe",
+      "bytes": 1190,
+      "mtime_utc": "2026-11-24T10:32:55.378499+00:00",
+      "sha256": "1947d08e718b04ee2ee253235d1f6e6d4b79fa8889644c3e75ae90a481186d5d",
+      "summary": "S4-R1 probe (test_s4_r1_investigation.py): 160-220 RPS Gateway+Order saturation"
+    },
+    {
+      "archive_path": "logs/task-806.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-806.log",
+      "category": "probe",
+      "bytes": 2111,
+      "mtime_utc": "2026-11-24T10:36:37.758063+00:00",
+      "sha256": "f7a974a7444f2cada2425719279a2c643aaa9ef7a5dd7bdc2dc2397c8ba5f34b",
+      "summary": "S4-R1 probe (test_clean_levels.py): 120-160 RPS (excess 95-135), all ticks Breach=True"
+    },
+    {
+      "archive_path": "logs/task-813.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-813.log",
+      "category": "probe",
+      "bytes": 2106,
+      "mtime_utc": "2026-11-24T10:40:10.603090+00:00",
+      "sha256": "e41083ca7c6779777ffe3feb5d8d32fd348e9fbe509871732fde6edbac1142cc",
+      "summary": "S4-R1 probe (test_clean_levels.py): 60-110 RPS (excess 35 PASS, excess 50 PASS, excess 85 FAIL)"
+    },
+    {
+      "archive_path": "logs/task-820.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-820.log",
+      "category": "probe",
+      "bytes": 1681,
+      "mtime_utc": "2026-11-24T10:43:04.804037+00:00",
+      "sha256": "ff071eaaa853c549d7c65f016ec99e2138c3ea07f9ad1fe6e04dd436ed988e19",
+      "summary": "S4-R1 probe (test_clean_levels.py): 75-90 RPS (excess 50 FAIL 3/3, excess 55 PASS/BREACH, excess 65 FAIL)"
+    },
+    {
+      "archive_path": "logs/task-832.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-832.log",
+      "category": "failed_trial",
+      "bytes": 1960,
+      "mtime_utc": "2026-11-24T10:48:37.607271+00:00",
+      "sha256": "22581e5375d0b3142cbb9134b85efeee27bddbdc8fe8a3a2ef5bd36719de70ba",
+      "summary": "S4-R1 failed assertion: s=35 PASS (0/12), s=60 PASS (Achieved 81.2 RPS, Streak 4/12) -> AssertionError: Trial 2 (s=60) unexpectedly passed!"
+    },
+    {
+      "archive_path": "logs/task-852.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-852.log",
+      "category": "failed_trial",
+      "bytes": 1977,
+      "mtime_utc": "2026-11-24T10:54:20.938037+00:00",
+      "sha256": "f79fdf0d9325f73cf9a1af8a996ece2afb1e7e48794248b9666b5eb8d00c7f5e",
+      "summary": "S4-R1 failed assertion (metastability evidence): s=35 PASS (0/12), s=60 FAIL (Achieved 80.05 RPS, P95 3000.0ms, Q_wait 466.8ms, Streak 12/12) -> AssertionError: Trial 2 (s=60) unexpectedly failed!"
+    },
+    {
+      "archive_path": "logs/task-880.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-880.log",
+      "category": "authoritative_run",
+      "bytes": 2724,
+      "mtime_utc": "2026-11-24T11:08:41.694980+00:00",
+      "sha256": "e8fb85d7b9dbc0675de73d0215870433237a20ab7ba6ea6bd961fc76a0aec370",
+      "summary": "S4-R1 complete run: s=35 PASS (0/12), s=60 PASS (Achieved 80.9 RPS, Streak 6/12, 11/14 ticks breached), s=75 FAIL (12/12), Part 3 validation, Part 4 throttled PASS (662 bulk 429s)"
+    },
+    {
+      "archive_path": "logs/task-965.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-965.log",
+      "category": "authoritative_run",
+      "bytes": 1456,
+      "mtime_utc": "2026-11-25T06:13:44.527978+00:00",
+      "sha256": "065cc2066d7f81e7425310dd3652aa3d3a13e5d2e2d275b8328bee9dc48eb39a",
+      "summary": "S4-R2 narrowing & semaphore hold run: s=0.0 baseline hold 86.99ms (229.91 RPS), s=67.5 FAIL (84.54 RPS, 472.56ms), s=63.75 FAIL (80.95 RPS, 478.71ms, 41.78 RPS); bracket [60.00, 63.75], midpoint 61.88, f_eff [0.800, 0.850]"
+    },
+    {
+      "archive_path": "scratch_probes/test_surge_capacity.py",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch\\test_surge_capacity.py",
+      "category": "scratch_probe",
+      "bytes": 3126,
+      "mtime_utc": "2026-11-24T07:10:22.742864+00:00",
+      "sha256": "feca62c7578cd8039536294b0c8b80f04c0328f069eb2a98d998821a7662f9db",
+      "summary": "S4 diagnostic script that produced task-728.log"
+    },
+    {
+      "archive_path": "scratch_probes/test_downstream_bottleneck.py",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch\\test_downstream_bottleneck.py",
+      "category": "scratch_probe",
+      "bytes": 3367,
+      "mtime_utc": "2026-11-24T10:24:42.763406+00:00",
+      "sha256": "99d519b514f802ed1ce8b097c4f52be72b86917c9b8554fd6bd4241579deefa4",
+      "summary": "Direct Order Service bottleneck probe that produced task-792.log"
+    },
+    {
+      "archive_path": "scratch_probes/test_s4_r1_investigation.py",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch\\test_s4_r1_investigation.py",
+      "category": "scratch_probe",
+      "bytes": 5446,
+      "mtime_utc": "2026-11-24T10:31:16.407414+00:00",
+      "sha256": "eaa568f1b5069e99cc89164c8b6ccd17dee67abdca56dc499dd479ee91aad71b",
+      "summary": "S4-R1 160-220 RPS saturation investigation script that produced task-799.log"
+    },
+    {
+      "archive_path": "scratch_probes/test_clean_levels.py",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch\\test_clean_levels.py",
+      "category": "scratch_probe",
+      "bytes": 4217,
+      "mtime_utc": "2026-11-24T10:40:30.216949+00:00",
+      "sha256": "494c6c04584f5cfa5c5416c926333f380988ab3727808102b78bb32ca74a471e",
+      "summary": "S4-R1 60-160 RPS sweep script that produced task-806.log, task-813.log, and task-820.log"
+    }
+  ]
+}

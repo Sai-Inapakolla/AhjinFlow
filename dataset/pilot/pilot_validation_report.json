@@ -1,0 +1,117 @@
+{
+  "dry_run": {
+    "dry_run_passed": true,
+    "low_load_verdicts": [
+      "NO_VERDICT",
+      "NO_VERDICT",
+      "NO_VERDICT",
+      "NO_VERDICT"
+    ],
+    "ledger_blocks": 2
+  },
+  "pilot_window_config": {
+    "feature_window_sec": 40.0,
+    "lead_min_sec": 10.0,
+    "lead_max_sec": 30.0
+  },
+  "run_summaries": [
+    {
+      "run_id": "pilot_clean_train_01",
+      "split": "train",
+      "scenario": "clean",
+      "mode": "nominal",
+      "t_inject_sec": null,
+      "t_onset_sec": null,
+      "t_detect_sec": null,
+      "t_recovery_sec": null,
+      "ticks": 9,
+      "scrapes": 46
+    },
+    {
+      "run_id": "pilot_clean_val_01",
+      "split": "val",
+      "scenario": "clean",
+      "mode": "nominal",
+      "t_inject_sec": null,
+      "t_onset_sec": null,
+      "t_detect_sec": null,
+      "t_recovery_sec": null,
+      "ticks": 9,
+      "scrapes": 45
+    },
+    {
+      "run_id": "pilot_clean_test_01",
+      "split": "test",
+      "scenario": "clean",
+      "mode": "nominal",
+      "t_inject_sec": null,
+      "t_onset_sec": null,
+      "t_detect_sec": null,
+      "t_recovery_sec": null,
+      "ticks": 9,
+      "scrapes": 45
+    },
+    {
+      "run_id": "pilot_lock_train_01",
+      "split": "train",
+      "scenario": "worker_lock",
+      "mode": "ramp",
+      "t_inject_sec": 40.0,
+      "t_onset_sec": 70.68,
+      "t_detect_sec": null,
+      "t_recovery_sec": null,
+      "ticks": 22,
+      "scrapes": 113
+    },
+    {
+      "run_id": "pilot_surge_test_01",
+      "split": "test",
+      "scenario": "traffic_surge",
+      "mode": "step",
+      "t_inject_sec": 40.0,
+      "t_onset_sec": 40.25,
+      "t_detect_sec": 51.45,
+      "t_recovery_sec": null,
+      "ticks": 18,
+      "scrapes": 90
+    },
+    {
+      "run_id": "pilot_crash_val_01",
+      "split": "val",
+      "scenario": "crash",
+      "mode": "step",
+      "t_inject_sec": 40.0,
+      "t_onset_sec": 56.78,
+      "t_detect_sec": null,
+      "t_recovery_sec": null,
+      "ticks": 8,
+      "scrapes": 36
+    }
+  ],
+  "validation_report": {
+    "total_cutoff_rows": 51,
+    "feature_count": 39,
+    "feature_ban_passed": true,
+    "feature_ban_violations": [],
+    "split_isolation_passed": true,
+    "runs_per_split": {
+      "train": 2,
+      "val": 2,
+      "test": 2
+    },
+    "missing_or_nan_in_valid_rows": 0,
+    "label_counts": {
+      "Y_0": 15,
+      "Y_1": 2,
+      "DROPPED": 34
+    },
+    "exclusion_breakdown": {
+      "NONE": 17,
+      "RULE_3_TRAILING_BUFFER": 1,
+      "RULE_1_IMMINENT_BREACH": 3,
+      "RULE_2_ACTIVE_OVERLAP": 29,
+      "RULE_5_STEP_CRASH_POSITIVE": 1
+    },
+    "validation_passed": true
+  }
+}

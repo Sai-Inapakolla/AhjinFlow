@@ -1,0 +1,1205 @@
+{
+  "run_spec": {
+    "run_id": "pilot_clean_test_01",
+    "split": "test",
+    "scenario": "clean",
+    "mode": "nominal",
+    "seed": 103,
+    "duration_sec": 90.0
+  },
+  "t_onset_sec": null,
+  "t_detect_sec": null,
+  "t_recovery_sec": null,
+  "ticks": [
+    {
+      "tick": 1,
+      "t_rel_sec": 10.09,
+      "nom_rps": 20.426,
+      "bulk_rps": 4.363,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 103.15,
+      "p95_ms": 125.89,
+      "order_queue_wait_p95_ms": 0.04,
+      "order_self_time_p95_ms": 23.51,
+      "order_sem_hold_mean_ms": 87.85,
+      "order_sem_hold_p95_ms": 102.58,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 2,
+      "t_rel_sec": 20.15,
+      "nom_rps": 19.975,
+      "bulk_rps": 4.87,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 106.45,
+      "p95_ms": 131.38,
+      "order_queue_wait_p95_ms": 0.05,
+      "order_self_time_p95_ms": 23.71,
+      "order_sem_hold_mean_ms": 89.4,
+      "order_sem_hold_p95_ms": 107.93,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 3,
+      "t_rel_sec": 30.21,
+      "nom_rps": 20.579,
+      "bulk_rps": 4.275,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 104.35,
+      "p95_ms": 126.36,
+      "order_queue_wait_p95_ms": 0.05,
+      "order_self_time_p95_ms": 23.76,
+      "order_sem_hold_mean_ms": 87.07,
+      "order_sem_hold_p95_ms": 101.43,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 4,
+      "t_rel_sec": 40.28,
+      "nom_rps": 19.86,
+      "bulk_rps": 4.965,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 102.7,
+      "p95_ms": 122.46,
+      "order_queue_wait_p95_ms": 0.03,
+      "order_self_time_p95_ms": 24.19,
+      "order_sem_hold_mean_ms": 86.3,
+      "order_sem_hold_p95_ms": 99.84,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 5,
+      "t_rel_sec": 50.37,
+      "nom_rps": 19.74,
+      "bulk_rps": 5.059,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 102.33,
+      "p95_ms": 122.8,
+      "order_queue_wait_p95_ms": 0.03,
+      "order_self_time_p95_ms": 23.5,
+      "order_sem_hold_mean_ms": 87.4,
+      "order_sem_hold_p95_ms": 100.62,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 6,
+      "t_rel_sec": 60.44,
+      "nom_rps": 19.462,
+      "bulk_rps": 5.362,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 103.75,
+      "p95_ms": 121.47,
+      "order_queue_wait_p95_ms": 0.04,
+      "order_self_time_p95_ms": 24.13,
+      "order_sem_hold_mean_ms": 87.28,
+      "order_sem_hold_p95_ms": 101.05,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 7,
+      "t_rel_sec": 70.5,
+      "nom_rps": 19.189,
+      "bulk_rps": 5.667,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 103.08,
+      "p95_ms": 121.54,
+      "order_queue_wait_p95_ms": 0.04,
+      "order_self_time_p95_ms": 24.37,
+      "order_sem_hold_mean_ms": 86.74,
+      "order_sem_hold_p95_ms": 100.63,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 8,
+      "t_rel_sec": 80.57,
+      "nom_rps": 20.274,
+      "bulk_rps": 4.572,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 102.62,
+      "p95_ms": 122.03,
+      "order_queue_wait_p95_ms": 0.04,
+      "order_self_time_p95_ms": 23.98,
+      "order_sem_hold_mean_ms": 86.53,
+      "order_sem_hold_p95_ms": 99.68,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    },
+    {
+      "tick": 9,
+      "t_rel_sec": 90.64,
+      "nom_rps": 19.158,
+      "bulk_rps": 5.658,
+      "rate_429_nom": 0.0,
+      "rate_429_bulk": 0.0,
+      "defect_ratio_r": 0.0,
+      "goodput_G": 1.0,
+      "p50_ms": 103.23,
+      "p95_ms": 121.87,
+      "order_queue_wait_p95_ms": 0.04,
+      "order_self_time_p95_ms": 24.11,
+      "order_sem_hold_mean_ms": 87.08,
+      "order_sem_hold_p95_ms": 100.61,
+      "pay_dur_mean_ms": 20.0,
+      "inv_dur_mean_ms": 15.0,
+      "order_5xx_rate": 0.0,
+      "pay_5xx_rate": 0.0,
+      "inv_5xx_rate": 0.0,
+      "verdict": "CLEAN"
+    }
+  ],
+  "scrapes": [
+    {
+      "ts_abs": 1795702699.1128714,
+      "t_rel_sec": 0.03,
+      "cpu": {
+        "inventory-service": 11.9,
+        "payment-service": 13.0,
+        "order-service": 34.1,
+        "gateway": 22.7,
+        "docker-proxy": 9.6
+      },
+      "rss": {
+        "inventory-service": 55.781,
+        "payment-service": 58.766,
+        "order-service": 66.172,
+        "gateway": 65.992,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702701.1509163,
+      "t_rel_sec": 2.07,
+      "cpu": {
+        "inventory-service": 8.4,
+        "payment-service": 5.4,
+        "order-service": 29.9,
+        "gateway": 21.5,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.84,
+        "payment-service": 58.867,
+        "order-service": 66.207,
+        "gateway": 66.027,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702703.1711867,
+      "t_rel_sec": 4.09,
+      "cpu": {
+        "inventory-service": 7.0,
+        "payment-service": 3.9,
+        "order-service": 35.6,
+        "gateway": 20.1,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.84,
+        "payment-service": 58.871,
+        "order-service": 66.227,
+        "gateway": 66.039,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702705.2017922,
+      "t_rel_sec": 6.12,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 3.8,
+        "order-service": 36.9,
+        "gateway": 20.0,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.84,
+        "payment-service": 58.871,
+        "order-service": 66.258,
+        "gateway": 66.062,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702707.2234654,
+      "t_rel_sec": 8.14,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 5.4,
+        "order-service": 37.9,
+        "gateway": 21.6,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.84,
+        "payment-service": 58.871,
+        "order-service": 66.281,
+        "gateway": 66.062,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702709.2457662,
+      "t_rel_sec": 10.16,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 8.5,
+        "order-service": 37.9,
+        "gateway": 27.0,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.84,
+        "payment-service": 58.871,
+        "order-service": 66.312,
+        "gateway": 66.098,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702711.269859,
+      "t_rel_sec": 12.19,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 3.1,
+        "order-service": 42.5,
+        "gateway": 27.8,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.902,
+        "payment-service": 58.941,
+        "order-service": 66.504,
+        "gateway": 66.176,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702713.2895124,
+      "t_rel_sec": 14.21,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 7.0,
+        "order-service": 38.7,
+        "gateway": 22.4,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.953,
+        "order-service": 66.516,
+        "gateway": 66.203,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702715.314822,
+      "t_rel_sec": 16.23,
+      "cpu": {
+        "inventory-service": 8.5,
+        "payment-service": 4.6,
+        "order-service": 40.1,
+        "gateway": 21.6,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.953,
+        "order-service": 66.523,
+        "gateway": 66.203,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702717.3379185,
+      "t_rel_sec": 18.25,
+      "cpu": {
+        "inventory-service": 9.3,
+        "payment-service": 9.3,
+        "order-service": 30.9,
+        "gateway": 20.9,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.953,
+        "order-service": 66.527,
+        "gateway": 66.207,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702719.3608491,
+      "t_rel_sec": 20.28,
+      "cpu": {
+        "inventory-service": 6.2,
+        "payment-service": 5.4,
+        "order-service": 39.4,
+        "gateway": 23.9,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.953,
+        "order-service": 66.527,
+        "gateway": 66.207,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702721.3788614,
+      "t_rel_sec": 22.3,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 6.2,
+        "order-service": 37.2,
+        "gateway": 17.0,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.527,
+        "gateway": 66.207,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702723.4063096,
+      "t_rel_sec": 24.32,
+      "cpu": {
+        "inventory-service": 3.1,
+        "payment-service": 2.3,
+        "order-service": 38.5,
+        "gateway": 20.0,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.527,
+        "gateway": 66.207,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702725.439892,
+      "t_rel_sec": 26.36,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 8.5,
+        "order-service": 40.7,
+        "gateway": 23.0,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.539,
+        "gateway": 66.211,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702727.4685638,
+      "t_rel_sec": 28.38,
+      "cpu": {
+        "inventory-service": 2.3,
+        "payment-service": 2.3,
+        "order-service": 30.0,
+        "gateway": 19.3,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.539,
+        "gateway": 66.234,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.0,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702729.4997919,
+      "t_rel_sec": 30.42,
+      "cpu": {
+        "inventory-service": 3.8,
+        "payment-service": 3.8,
+        "order-service": 39.2,
+        "gateway": 22.3,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.539,
+        "gateway": 66.234,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.377,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702731.5350313,
+      "t_rel_sec": 32.45,
+      "cpu": {
+        "inventory-service": 6.1,
+        "payment-service": 3.8,
+        "order-service": 43.0,
+        "gateway": 20.7,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.539,
+        "gateway": 66.234,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.353,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702733.558086,
+      "t_rel_sec": 34.47,
+      "cpu": {
+        "inventory-service": 3.1,
+        "payment-service": 2.3,
+        "order-service": 38.6,
+        "gateway": 17.0,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.543,
+        "gateway": 66.234,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.333,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702735.5884917,
+      "t_rel_sec": 36.5,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 5.4,
+        "order-service": 31.6,
+        "gateway": 21.5,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.543,
+        "gateway": 66.234,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.314,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702737.6246002,
+      "t_rel_sec": 38.54,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 3.1,
+        "order-service": 35.3,
+        "gateway": 25.3,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.543,
+        "gateway": 66.238,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.298,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702739.6512215,
+      "t_rel_sec": 40.57,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 3.9,
+        "order-service": 33.9,
+        "gateway": 20.8,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.543,
+        "gateway": 66.238,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.283,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702741.6770132,
+      "t_rel_sec": 42.59,
+      "cpu": {
+        "inventory-service": 7.7,
+        "payment-service": 3.9,
+        "order-service": 37.8,
+        "gateway": 23.9,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.914,
+        "payment-service": 58.957,
+        "order-service": 66.543,
+        "gateway": 66.238,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.269,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702743.7043877,
+      "t_rel_sec": 44.62,
+      "cpu": {
+        "inventory-service": 9.2,
+        "payment-service": 5.4,
+        "order-service": 40.1,
+        "gateway": 17.0,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.918,
+        "payment-service": 58.957,
+        "order-service": 66.547,
+        "gateway": 66.238,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.257,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702745.721743,
+      "t_rel_sec": 46.64,
+      "cpu": {
+        "inventory-service": 6.2,
+        "payment-service": 10.8,
+        "order-service": 37.9,
+        "gateway": 26.3,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.918,
+        "payment-service": 58.957,
+        "order-service": 66.547,
+        "gateway": 66.238,
+        "docker-proxy": 59.684
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.246,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702747.7510855,
+      "t_rel_sec": 48.67,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 6.9,
+        "order-service": 39.3,
+        "gateway": 24.6,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.48,
+        "gateway": 66.18,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.154,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702749.7691798,
+      "t_rel_sec": 50.69,
+      "cpu": {
+        "inventory-service": 3.1,
+        "payment-service": 3.1,
+        "order-service": 37.9,
+        "gateway": 20.9,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.48,
+        "gateway": 66.18,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.148,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702751.7911096,
+      "t_rel_sec": 52.71,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 6.2,
+        "order-service": 38.6,
+        "gateway": 24.7,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.48,
+        "gateway": 66.184,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.142,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702753.8224041,
+      "t_rel_sec": 54.74,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 5.4,
+        "order-service": 31.5,
+        "gateway": 23.1,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.492,
+        "gateway": 66.184,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.137,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702755.8527367,
+      "t_rel_sec": 56.77,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 5.4,
+        "order-service": 37.7,
+        "gateway": 25.4,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.492,
+        "gateway": 66.184,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.132,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702757.8712852,
+      "t_rel_sec": 58.79,
+      "cpu": {
+        "inventory-service": 3.9,
+        "payment-service": 4.6,
+        "order-service": 32.5,
+        "gateway": 23.2,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.496,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.128,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702759.8987818,
+      "t_rel_sec": 60.82,
+      "cpu": {
+        "inventory-service": 1.5,
+        "payment-service": 5.4,
+        "order-service": 37.0,
+        "gateway": 23.1,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.5,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.025,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702761.9252725,
+      "t_rel_sec": 62.84,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 0.8,
+        "order-service": 33.2,
+        "gateway": 24.7,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.02,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702763.9490604,
+      "t_rel_sec": 64.87,
+      "cpu": {
+        "inventory-service": 7.7,
+        "payment-service": 6.2,
+        "order-service": 37.1,
+        "gateway": 18.5,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.02,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702765.9709947,
+      "t_rel_sec": 66.89,
+      "cpu": {
+        "inventory-service": 7.0,
+        "payment-service": 3.1,
+        "order-service": 33.2,
+        "gateway": 20.9,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.891,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.02,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702768.0030336,
+      "t_rel_sec": 68.92,
+      "cpu": {
+        "inventory-service": 2.3,
+        "payment-service": 6.9,
+        "order-service": 37.7,
+        "gateway": 16.9,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": 0.025,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702770.035486,
+      "t_rel_sec": 70.95,
+      "cpu": {
+        "inventory-service": 6.2,
+        "payment-service": 3.8,
+        "order-service": 34.6,
+        "gateway": 22.3,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.848,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.047,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702772.0689998,
+      "t_rel_sec": 72.99,
+      "cpu": {
+        "inventory-service": 8.5,
+        "payment-service": 6.9,
+        "order-service": 31.5,
+        "gateway": 21.5,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.059,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702774.0957425,
+      "t_rel_sec": 75.01,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 2.3,
+        "order-service": 33.9,
+        "gateway": 19.3,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.059,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702776.119654,
+      "t_rel_sec": 77.04,
+      "cpu": {
+        "inventory-service": 4.6,
+        "payment-service": 4.6,
+        "order-service": 34.0,
+        "gateway": 21.6,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.059,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702778.1430337,
+      "t_rel_sec": 79.06,
+      "cpu": {
+        "inventory-service": 6.2,
+        "payment-service": 3.1,
+        "order-service": 32.4,
+        "gateway": 14.7,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.059,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702780.169717,
+      "t_rel_sec": 81.09,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 3.9,
+        "order-service": 36.2,
+        "gateway": 24.7,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.063,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702782.194299,
+      "t_rel_sec": 83.11,
+      "cpu": {
+        "inventory-service": 7.7,
+        "payment-service": 8.5,
+        "order-service": 27.8,
+        "gateway": 19.3,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.063,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702784.2114556,
+      "t_rel_sec": 85.13,
+      "cpu": {
+        "inventory-service": 3.9,
+        "payment-service": 7.0,
+        "order-service": 32.5,
+        "gateway": 22.5,
+        "docker-proxy": 0.8
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.063,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702786.2408423,
+      "t_rel_sec": 87.16,
+      "cpu": {
+        "inventory-service": 7.7,
+        "payment-service": 9.2,
+        "order-service": 41.6,
+        "gateway": 23.9,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.191,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.063,
+      "inv_healthz_ok": true
+    },
+    {
+      "ts_abs": 1795702788.2691023,
+      "t_rel_sec": 89.19,
+      "cpu": {
+        "inventory-service": 5.4,
+        "payment-service": 5.4,
+        "order-service": 37.0,
+        "gateway": 23.9,
+        "docker-proxy": 0.0
+      },
+      "rss": {
+        "inventory-service": 55.859,
+        "payment-service": 58.895,
+        "order-service": 66.512,
+        "gateway": 66.195,
+        "docker-proxy": 59.621
+      },
+      "pay_heap_mb": 0.0,
+      "pay_internal_slope_mb_min": 0.0,
+      "pay_rolling_rss_slope_mb_min": -0.063,
+      "inv_healthz_ok": true
+    }
+  ]
+}

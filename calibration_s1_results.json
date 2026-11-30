@@ -1,0 +1,44 @@
+{
+  "duration_sec": 59.938392877578735,
+  "total_requests": 1283,
+  "successful_requests": 1283,
+  "effective_rps": 21.41,
+  "goodput_G": 1.0,
+  "defect_ratio_r": 0.0,
+  "latencies_ms": {
+    "p50": 102.79,
+    "p90": 114.69,
+    "p95_L_base_gateway": 115.56,
+    "p99": 117.45,
+    "max": 120.12
+  },
+  "downstream_components_ms": {
+    "order_self_time_p95": 24.19,
+    "order_queue_wait_p95": 0.02,
+    "estimated_payment_L_base": 20.0,
+    "estimated_inventory_L_base": 15.0
+  },
+  "recovery_margin": {
+    "max_60s_window_p95_ms": 115.56,
+    "measured_ratio": 1.0,
+    "calibrated_m_rec": 1.15
+  },
+  "system_resources": {
+    "total_avg_cpu_percent": 48.75,
+    "total_peak_cpu_percent": 74.1,
+    "service_avg_cpu": {
+      "inventory-service": 3.7,
+      "payment-service": 3.94,
+      "order-service": 26.8,
+      "gateway": 13.85,
+      "docker-proxy": 0.45
+    },
+    "service_peak_rss_mb": {
+      "inventory-service": 55.36,
+      "payment-service": 57.61,
+      "order-service": 66.15,
+      "gateway": 65.84,
+      "docker-proxy": 58.54
+    }
+  }
+}

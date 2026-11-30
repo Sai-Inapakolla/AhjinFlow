@@ -1,0 +1,34 @@
+{
+  "token_bucket": {
+    "nominal_absorbed_200": 153,
+    "nominal_drops_429": 0,
+    "bulk_throttled_200": 39,
+    "bulk_throttled_429": 34
+  },
+  "micro_surges": {
+    "events_tested": 20,
+    "total_requests": 1223,
+    "goodput": 1.0,
+    "p50_ms": 95.9923267364502,
+    "p90_ms": 104.22544479370117,
+    "p95_ms": 106.41140937805174,
+    "p99_ms": 110.85583686828613
+  },
+  "worker_blips": {
+    "events_tested": 20,
+    "total_requests": 880,
+    "goodput": 1.0,
+    "p50_ms": 94.04277801513672,
+    "p90_ms": 157.77606964111328,
+    "p95_ms": 164.35773372650146,
+    "p99_ms": 173.63221645355225,
+    "order_self_time_p95_ms": 88.9755
+  },
+  "recovery_margin": {
+    "window_duration_sec": 60.0,
+    "total_requests": 1403,
+    "window_p95_ms": 109.29086208343504,
+    "measured_ratio": 0.9457499314938996,
+    "calibrated_m_rec": 1.15
+  }
+}

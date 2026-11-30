@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "spike": "S5",
+  "generated_utc": "2026-11-25T08:18:57.255881+00:00",
+  "source_tasks_dir": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks",
+  "source_scratch_dir": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\scratch",
+  "failed_or_aborted_s5_logs_found": 0,
+  "audit_note": "All 32 task logs in source_tasks_dir (.system_generated/tasks/) and all files in source_scratch_dir (scratch/) were audited; zero failed or aborted S5 trial logs exist. task-990.log is the sole S5 execution log.",
+  "root_artifact": {
+    "relative_path": "../../calibration_s5_results.json",
+    "bytes": 225504,
+    "mtime_utc": "2026-11-25T06:36:17.175763+00:00",
+    "sha256": "52a2102f80a750fd1913a3a3cf78413c91ad85d6999553e76d4b023cd02e9886",
+    "immutable": true
+  },
+  "archived_files": [
+    {
+      "archive_path": "logs/task-990.log",
+      "original_path": "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\e2345120-79d4-4f4f-b374-a969b190dd64\\.system_generated\\tasks\\task-990.log",
+      "category": "authoritative_run",
+      "bytes": 1950,
+      "mtime_utc": "2026-11-25T06:36:18.387310+00:00",
+      "sha256": "72d0ce5c7530f1b5538b54c65c6917a2678f281215e89237c7f2b5164665200e",
+      "summary": "Complete S5 execution log covering Arm 1 (180s clean control, 0 false triggers, max 0.42 MB/min), Arm 2A/2B rate sweep (40.09s / 30.15s), Arm 3 OOM trial (exit_code=137, Peak RSS 256.117 MB, tau_OOM 616.07s), and Arm 4 restart (0.364s) & 60s re-arm."
+    }
+  ]
+}
