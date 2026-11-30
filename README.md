@@ -10,14 +10,14 @@ AhjinFlow is a multi-service Python/FastAPI distributed systems testbed and tele
 
 ```mermaid
 flowchart LR
-    LG["Load Generator<br/>(standard_user + bulk_worker)"] -->|POST /order| GW["Gateway Service :8080<br/>Token Buckets + Adaptive Shedding"]
-    GW -->|POST /orders, 2.5s timeout| ORD["Order Service :8081<br/>Semaphore(20) + Self-Time Attribution"]
-    ORD -->|POST /pay, 1.8s timeout| PAY["Payment Service :8082<br/>Memory Leak + Drop Fault Hooks"]
-    ORD -->|POST /reserve, 1.8s timeout| INV["Inventory Service :8083<br/>Healthz Liveness Target"]
-    OP["Operator / Policy Agent"] -->|Ed25519 Signed Restart + Nonce| PX["Control Proxy :9000<br/>Allow-list + Rate Caps + HMAC Ledger"]
-    PX -->|POST /admin/reset / Respawn| ORD
-    PX -->|POST /admin/reset / Respawn| PAY
-    PX -->|POST /admin/reset / Respawn| INV
+    LG["Load Generator: standard_user & bulk_worker"] -->|"POST /order"| GW["Gateway :8080: Token Buckets & Adaptive Shedding"]
+    GW -->|"POST /orders - 2.5s timeout"| ORD["Order :8081: Semaphore 20 & Self-Time"]
+    ORD -->|"POST /pay - 1.8s timeout"| PAY["Payment :8082: Leak & Drop Fault Hooks"]
+    ORD -->|"POST /reserve - 1.8s timeout"| INV["Inventory :8083: Healthz Liveness Target"]
+    OP["Operator Policy Agent"] -->|"Ed25519 Ticket & Nonce"| PX["Control Proxy :9000: Allow-list, Caps & HMAC Ledger"]
+    PX -->|"POST /admin/reset or Respawn"| ORD
+    PX -->|"POST /admin/reset or Respawn"| PAY
+    PX -->|"POST /admin/reset or Respawn"| INV
 ```
 
 ---
