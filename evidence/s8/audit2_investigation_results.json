@@ -1,0 +1,87 @@
+{
+  "cutoff_distribution": {
+    "clean_pre": {
+      "n": 870,
+      "runs": 30,
+      "mean_d": 860.0,
+      "min_d": 720.0,
+      "max_d": 1000.0
+    },
+    "fault_pre": {
+      "n": 190,
+      "runs": 17,
+      "mean_d": 790.68,
+      "min_d": 720.0,
+      "max_d": 920.0
+    },
+    "single_feature_neg_cutoff_d_auc": 0.739
+  },
+  "ablations": {
+    "unmatched_all_39_features_d_le_1000": {
+      "n_clean_rows": 870,
+      "n_fault_rows": 190,
+      "fault_run_clusters": 17,
+      "oof_roc_auc": 0.6695,
+      "ci95": [
+        0.5039,
+        0.8212
+      ],
+      "ci_contains_0_50": false,
+      "passed_auc_le_0_55": false
+    },
+    "cutoff_d_matched_1_to_1_all_39_features": {
+      "n_clean_rows": 190,
+      "n_fault_rows": 190,
+      "fault_run_clusters": 17,
+      "oof_roc_auc": 0.5338,
+      "ci95": [
+        0.341,
+        0.7376
+      ],
+      "ci_contains_0_50": true,
+      "passed_auc_le_0_55": true
+    },
+    "unmatched_without_raw_rss_levels": {
+      "n_clean_rows": 870,
+      "n_fault_rows": 190,
+      "fault_run_clusters": 17,
+      "oof_roc_auc": 0.6537,
+      "ci95": [
+        0.5096,
+        0.8015
+      ],
+      "ci_contains_0_50": false,
+      "passed_auc_le_0_55": false
+    },
+    "cutoff_d_matched_1_to_1_without_raw_rss_levels": {
+      "n_clean_rows": 190,
+      "n_fault_rows": 190,
+      "fault_run_clusters": 17,
+      "oof_roc_auc": 0.512,
+      "ci95": [
+        0.3204,
+        0.7027
+      ],
+      "ci_contains_0_50": true,
+      "passed_auc_le_0_55": true
+    }
+  },
+  "raw_execution_metadata": {
+    "clean_window_utc": [
+      "2026-12-04T11:54:57.773908+00:00",
+      "2026-12-04T22:02:11.135703+00:00"
+    ],
+    "fault_window_utc": [
+      "2026-12-04T22:45:29.218721+00:00",
+      "2026-12-05T15:52:42.304647+00:00"
+    ],
+    "inv_rss_d700_900_mb": {
+      "clean_mean": 45.3651,
+      "fault_mean": 45.3891
+    },
+    "ord_rss_d700_900_mb": {
+      "clean_mean": 52.868,
+      "fault_mean": 52.8679
+    }
+  }
+}

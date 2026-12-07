@@ -54,7 +54,7 @@ Implemented in [`orchestrator/s8_ml_pipeline.py`](orchestrator/s8_ml_pipeline.py
 Key empirical findings:
 - **L2-Regularized Logistic Regression beats GBDT on small run-cluster counts (`21` training fault+clean runs):** Eliminates per-process RSS memorization (`0.00/hr` false alerts vs. `2.98/hr` for LightGBM), achieves `+0.4918` PR-AUC gain over `time_only`, Active-Failure `F1 = 0.7820`, and `90%` actionable pre-breach coverage (`100%` on `memory_leak` and `worker_lock`, `66.7%` on `network_drop`) with **`317.4 s`** median lead.
 - **Root-Cause Localization (`16` non-crash test faults):** Standardized Z-score service ranking achieves **`Hit@1 = 0.9375`** and **`MRR = 0.9688`**.
-- **Audits & Transparency:** Elapsed-Time Audit 1 passed (`AUC = 0.4581`, 95% CI `[0.3574, 0.5579]`). SHAP correlation-group masking on LightGBM passed (`0.3087` vs. `0.0154` random). Pre-Injection Audit 2 (`AUC = 0.6695`) stayed above `0.55` due to ~0.03 MB process startup RSS variance and early pre-inject cutoff censoring (`d <= 950s`).
+- **Audits & Transparency:** Elapsed-Time Audit 1 passed (`AUC = 0.4581`, 95% CI `[0.3574, 0.5579]`). SHAP correlation-group masking on LightGBM passed (`0.3087` vs. `0.0154` random). Unmatched Pre-Injection Audit 2 (`AUC = 0.6695`) was diagnosed and closed in [`docs/S8_CLOSURE_AND_MODEL_FREEZE.md`](docs/S8_CLOSURE_AND_MODEL_FREEZE.md) — matching `cutoff_d` 1:1 drops Audit 2 to **`0.5338`** (**`0.5120`** without raw startup RSS, 95% CI `[0.3204, 0.7027]`), confirming zero pre-injection chaos leakage.
 
 ---
 
@@ -65,7 +65,7 @@ Key empirical findings:
 | **S1–S5** | Service physics, congestion, rate-limiter, & leak calibration | Verified ([Closure Doc](docs/CALIBRATION_CLOSURE_S4_S5.md)) |
 | **S6** | Proxy isolation, Ed25519 auth, HMAC ledger, liveness recovery | Verified ([S6 Doc](docs/S6_RELIABILITY_AND_DEPENDENCIES.md)) |
 | **S7** | Homogeneous `90`-run Azure Linux suite & strict `90/90` gate | Completed (`12,510` cutoffs, `acceptance_passed: true`) |
-| **S8** | Baselines, Isolation Forest, LightGBM, SHAP, incident eval & CIs | Completed ([Model Card](dataset/s8/s8_model_card.md)) |
+| **S8** | Baselines, Isolation Forest, LightGBM, SHAP, incident eval & freeze | Closed & Frozen ([Closure Doc](docs/S8_CLOSURE_AND_MODEL_FREEZE.md)) |
 
 ---
 
