@@ -1,0 +1,1451 @@
+{
+  "schema_version": "1.1.0",
+  "contract_version": "TDS-v1.6.7-RFC-001",
+  "split_sizes": {
+    "train_retained": 1720,
+    "val_retained": 1044,
+    "test_retained": 2246,
+    "matched_train": 660,
+    "matched_val": 420,
+    "matched_test": 600
+  },
+  "selected_lightgbm_config": {
+    "max_depth": 1,
+    "num_leaves": 2,
+    "min_child_samples": 50,
+    "reg_alpha": 5.0,
+    "reg_lambda": 50.0,
+    "colsample_bytree": 0.4,
+    "scale_pos_weight": 1.0
+  },
+  "val_best_pr_auc": 0.6399,
+  "val_tuned_thresholds": {
+    "lightgbm": 0.2711,
+    "logistic_regression": 0.9584,
+    "isolation_forest": 0.5345,
+    "statistical_zscore": 0.2307,
+    "static_heuristic": 0.5
+  },
+  "shortcut_audits": {
+    "audit_1_elapsed_time": {
+      "oof_roc_auc": 0.4581,
+      "ci95": [
+        0.3574,
+        0.5579
+      ],
+      "ci_contains_0_50": true,
+      "passed_auc_le_0_55": true
+    },
+    "audit_2_pre_injection_discriminator": {
+      "oof_roc_auc": 0.6695,
+      "ci95": [
+        0.5039,
+        0.8212
+      ],
+      "ci_contains_0_50": false,
+      "passed_auc_le_0_55": false,
+      "fault_run_clusters": 17,
+      "clean_rows": 870,
+      "fault_pre_rows": 190,
+      "passed_min_10_clusters": true
+    }
+  },
+  "matched_test_metrics_ci95": {
+    "effective_resamples": 10000,
+    "models": {
+      "static_heuristic": {
+        "pr_auc_point": 0.8223,
+        "pr_auc_ci95": [
+          0.7685,
+          0.8865
+        ],
+        "roc_auc_point": 0.7378,
+        "roc_auc_ci95": [
+          0.6302,
+          0.8405
+        ]
+      },
+      "statistical_zscore": {
+        "pr_auc_point": 0.8241,
+        "pr_auc_ci95": [
+          0.7722,
+          0.8809
+        ],
+        "roc_auc_point": 0.7344,
+        "roc_auc_ci95": [
+          0.6298,
+          0.8393
+        ]
+      },
+      "isolation_forest": {
+        "pr_auc_point": 0.5722,
+        "pr_auc_ci95": [
+          0.4346,
+          0.7344
+        ],
+        "roc_auc_point": 0.5391,
+        "roc_auc_ci95": [
+          0.3358,
+          0.7267
+        ]
+      },
+      "logistic_regression": {
+        "pr_auc_point": 0.888,
+        "pr_auc_ci95": [
+          0.8195,
+          0.9508
+        ],
+        "roc_auc_point": 0.8486,
+        "roc_auc_ci95": [
+          0.7474,
+          0.936
+        ]
+      },
+      "time_only": {
+        "pr_auc_point": 0.484,
+        "pr_auc_ci95": [
+          0.4423,
+          0.5334
+        ],
+        "roc_auc_point": 0.4671,
+        "roc_auc_ci95": [
+          0.4039,
+          0.5373
+        ]
+      },
+      "lightgbm": {
+        "pr_auc_point": 0.8054,
+        "pr_auc_ci95": [
+          0.7226,
+          0.8917
+        ],
+        "roc_auc_point": 0.7233,
+        "roc_auc_ci95": [
+          0.5781,
+          0.8561
+        ]
+      }
+    },
+    "paired_pr_auc_diffs": {
+      "lightgbm_minus_static_heuristic": {
+        "diff_point": -0.0169,
+        "diff_ci95": [
+          -0.0673,
+          0.0423
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "lightgbm_minus_statistical_zscore": {
+        "diff_point": -0.0187,
+        "diff_ci95": [
+          -0.0732,
+          0.0418
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "lightgbm_minus_isolation_forest": {
+        "diff_point": 0.2332,
+        "diff_ci95": [
+          0.0908,
+          0.352
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "lightgbm_minus_logistic_regression": {
+        "diff_point": -0.0826,
+        "diff_ci95": [
+          -0.1332,
+          -0.0252
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "lightgbm_minus_time_only": {
+        "diff_point": 0.3214,
+        "diff_ci95": [
+          0.2341,
+          0.4021
+        ],
+        "lower_bound_gt_zero": true
+      }
+    },
+    "paired_pr_auc_diffs_logistic_regression": {
+      "logistic_regression_minus_static_heuristic": {
+        "diff_point": 0.0657,
+        "diff_ci95": [
+          0.0048,
+          0.1278
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "logistic_regression_minus_statistical_zscore": {
+        "diff_point": 0.0638,
+        "diff_ci95": [
+          0.0064,
+          0.1208
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "logistic_regression_minus_isolation_forest": {
+        "diff_point": 0.3158,
+        "diff_ci95": [
+          0.1666,
+          0.4414
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "logistic_regression_minus_time_only": {
+        "diff_point": 0.4039,
+        "diff_ci95": [
+          0.3264,
+          0.4694
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "logistic_regression_minus_lightgbm": {
+        "diff_point": 0.0826,
+        "diff_ci95": [
+          0.0252,
+          0.1332
+        ],
+        "lower_bound_gt_zero": true
+      }
+    }
+  },
+  "unmatched_test_metrics_ci95": {
+    "effective_resamples": 10000,
+    "models": {
+      "static_heuristic": {
+        "pr_auc_point": 0.6414,
+        "pr_auc_ci95": [
+          0.5814,
+          0.7334
+        ],
+        "roc_auc_point": 0.7344,
+        "roc_auc_ci95": [
+          0.6332,
+          0.8385
+        ]
+      },
+      "statistical_zscore": {
+        "pr_auc_point": 0.6519,
+        "pr_auc_ci95": [
+          0.594,
+          0.7237
+        ],
+        "roc_auc_point": 0.7285,
+        "roc_auc_ci95": [
+          0.627,
+          0.8327
+        ]
+      },
+      "isolation_forest": {
+        "pr_auc_point": 0.1578,
+        "pr_auc_ci95": [
+          0.1034,
+          0.3163
+        ],
+        "roc_auc_point": 0.5178,
+        "roc_auc_ci95": [
+          0.3237,
+          0.7014
+        ]
+      },
+      "logistic_regression": {
+        "pr_auc_point": 0.7359,
+        "pr_auc_ci95": [
+          0.6345,
+          0.8541
+        ],
+        "roc_auc_point": 0.8513,
+        "roc_auc_ci95": [
+          0.7552,
+          0.9338
+        ]
+      },
+      "time_only": {
+        "pr_auc_point": 0.2441,
+        "pr_auc_ci95": [
+          0.2136,
+          0.283
+        ],
+        "roc_auc_point": 0.7385,
+        "roc_auc_ci95": [
+          0.6906,
+          0.7882
+        ]
+      },
+      "lightgbm": {
+        "pr_auc_point": 0.5969,
+        "pr_auc_ci95": [
+          0.5007,
+          0.7178
+        ],
+        "roc_auc_point": 0.7292,
+        "roc_auc_ci95": [
+          0.5863,
+          0.8579
+        ]
+      }
+    },
+    "paired_pr_auc_diffs": {
+      "lightgbm_minus_static_heuristic": {
+        "diff_point": -0.0445,
+        "diff_ci95": [
+          -0.1139,
+          0.0361
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "lightgbm_minus_statistical_zscore": {
+        "diff_point": -0.055,
+        "diff_ci95": [
+          -0.1258,
+          0.0285
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "lightgbm_minus_isolation_forest": {
+        "diff_point": 0.4391,
+        "diff_ci95": [
+          0.2765,
+          0.5476
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "lightgbm_minus_logistic_regression": {
+        "diff_point": -0.139,
+        "diff_ci95": [
+          -0.2388,
+          -0.0452
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "lightgbm_minus_time_only": {
+        "diff_point": 0.3528,
+        "diff_ci95": [
+          0.2599,
+          0.4627
+        ],
+        "lower_bound_gt_zero": true
+      }
+    },
+    "paired_pr_auc_diffs_logistic_regression": {
+      "logistic_regression_minus_static_heuristic": {
+        "diff_point": 0.0945,
+        "diff_ci95": [
+          -0.0059,
+          0.2113
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "logistic_regression_minus_statistical_zscore": {
+        "diff_point": 0.084,
+        "diff_ci95": [
+          -0.008,
+          0.1953
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "logistic_regression_minus_isolation_forest": {
+        "diff_point": 0.5781,
+        "diff_ci95": [
+          0.4143,
+          0.6855
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "logistic_regression_minus_time_only": {
+        "diff_point": 0.4918,
+        "diff_ci95": [
+          0.381,
+          0.6082
+        ],
+        "lower_bound_gt_zero": true
+      },
+      "logistic_regression_minus_lightgbm": {
+        "diff_point": 0.139,
+        "diff_ci95": [
+          0.0452,
+          0.2388
+        ],
+        "lower_bound_gt_zero": true
+      }
+    },
+    "lightgbm_vs_time_only_margin": 0.3528,
+    "lightgbm_vs_time_only_normalized_gain": 0.4667,
+    "logistic_regression_vs_time_only_margin": 0.4918,
+    "logistic_regression_vs_time_only_normalized_gain": 0.6506
+  },
+  "incident_level_false_alerts_test_clean": {
+    "lightgbm": {
+      "episodes": 16,
+      "clean_runs": 14,
+      "exposure_hours": 5.3667,
+      "rate_per_hour": 2.9814,
+      "poisson_upper_95_per_hour": 4.5282,
+      "per_run_episodes": {
+        "clean_test_01": 2,
+        "clean_test_02": 0,
+        "clean_test_03": 0,
+        "clean_test_04": 0,
+        "clean_test_05": 0,
+        "clean_test_06": 3,
+        "clean_test_07": 0,
+        "clean_test_08": 0,
+        "clean_test_09": 1,
+        "clean_test_10": 3,
+        "clean_test_11": 3,
+        "clean_test_12": 2,
+        "clean_test_13": 2,
+        "clean_test_14": 0
+      }
+    },
+    "logistic_regression": {
+      "episodes": 0,
+      "clean_runs": 14,
+      "exposure_hours": 5.3667,
+      "rate_per_hour": 0.0,
+      "poisson_upper_95_per_hour": 0.5582,
+      "per_run_episodes": {
+        "clean_test_01": 0,
+        "clean_test_02": 0,
+        "clean_test_03": 0,
+        "clean_test_04": 0,
+        "clean_test_05": 0,
+        "clean_test_06": 0,
+        "clean_test_07": 0,
+        "clean_test_08": 0,
+        "clean_test_09": 0,
+        "clean_test_10": 0,
+        "clean_test_11": 0,
+        "clean_test_12": 0,
+        "clean_test_13": 0,
+        "clean_test_14": 0
+      }
+    },
+    "isolation_forest": {
+      "episodes": 35,
+      "clean_runs": 14,
+      "exposure_hours": 5.3667,
+      "rate_per_hour": 6.5217,
+      "poisson_upper_95_per_hour": 8.6467,
+      "per_run_episodes": {
+        "clean_test_01": 2,
+        "clean_test_02": 0,
+        "clean_test_03": 3,
+        "clean_test_04": 3,
+        "clean_test_05": 3,
+        "clean_test_06": 3,
+        "clean_test_07": 1,
+        "clean_test_08": 2,
+        "clean_test_09": 3,
+        "clean_test_10": 3,
+        "clean_test_11": 3,
+        "clean_test_12": 3,
+        "clean_test_13": 3,
+        "clean_test_14": 3
+      }
+    },
+    "statistical_zscore": {
+      "episodes": 35,
+      "clean_runs": 14,
+      "exposure_hours": 5.3667,
+      "rate_per_hour": 6.5217,
+      "poisson_upper_95_per_hour": 8.6467,
+      "per_run_episodes": {
+        "clean_test_01": 1,
+        "clean_test_02": 0,
+        "clean_test_03": 3,
+        "clean_test_04": 3,
+        "clean_test_05": 3,
+        "clean_test_06": 3,
+        "clean_test_07": 1,
+        "clean_test_08": 3,
+        "clean_test_09": 3,
+        "clean_test_10": 3,
+        "clean_test_11": 3,
+        "clean_test_12": 3,
+        "clean_test_13": 3,
+        "clean_test_14": 3
+      }
+    },
+    "static_heuristic": {
+      "episodes": 15,
+      "clean_runs": 14,
+      "exposure_hours": 5.3667,
+      "rate_per_hour": 2.795,
+      "poisson_upper_95_per_hour": 4.3038,
+      "per_run_episodes": {
+        "clean_test_01": 1,
+        "clean_test_02": 0,
+        "clean_test_03": 3,
+        "clean_test_04": 3,
+        "clean_test_05": 3,
+        "clean_test_06": 3,
+        "clean_test_07": 1,
+        "clean_test_08": 0,
+        "clean_test_09": 1,
+        "clean_test_10": 0,
+        "clean_test_11": 0,
+        "clean_test_12": 0,
+        "clean_test_13": 0,
+        "clean_test_14": 0
+      }
+    }
+  },
+  "incident_level_f_pred_warnings_test": {
+    "lightgbm": {
+      "f_pred_runs_total": 10,
+      "f_pred_runs_warned": 8,
+      "actionable_warning_share": 0.8,
+      "lead_time_median_sec": 505.97,
+      "lead_time_iqr_sec": [
+        311.68,
+        644.54
+      ],
+      "lead_time_min_max_sec": [
+        195.17,
+        644.58
+      ],
+      "per_scenario": {
+        "memory_leak": {
+          "total": 4,
+          "warned": 4,
+          "leads_sec": [
+            644.54,
+            644.51,
+            644.55,
+            644.58
+          ],
+          "share": 1.0,
+          "median_lead_sec": 644.54
+        },
+        "network_drop": {
+          "total": 3,
+          "warned": 2,
+          "leads_sec": [
+            195.17,
+            326.8
+          ],
+          "share": 0.6667,
+          "median_lead_sec": 260.99
+        },
+        "worker_lock": {
+          "total": 3,
+          "warned": 2,
+          "leads_sec": [
+            266.33,
+            367.43
+          ],
+          "share": 0.6667,
+          "median_lead_sec": 316.88
+        }
+      },
+      "per_run": [
+        {
+          "run_id": "memory_leak_linear_test_01",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1220.74,
+          "t_onset_sec": 1874.54,
+          "d_warn_sec": 1230.0,
+          "actionable_lead_sec": 644.54,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_02",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.53,
+          "t_onset_sec": 1904.51,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.51,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_03",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1244.64,
+          "t_onset_sec": 1904.55,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.55,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_04",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.02,
+          "t_onset_sec": 1904.58,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.58,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_01",
+          "scenario": "network_drop",
+          "t_inject_sec": 1289.95,
+          "t_onset_sec": 1605.57,
+          "d_warn_sec": null,
+          "actionable_lead_sec": null,
+          "warned": false
+        },
+        {
+          "run_id": "network_drop_ramp_test_02",
+          "scenario": "network_drop",
+          "t_inject_sec": 973.14,
+          "t_onset_sec": 1245.17,
+          "d_warn_sec": 1050.0,
+          "actionable_lead_sec": 195.17,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_03",
+          "scenario": "network_drop",
+          "t_inject_sec": 1031.1,
+          "t_onset_sec": 1366.8,
+          "d_warn_sec": 1040.0,
+          "actionable_lead_sec": 326.8,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_01",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1228.6,
+          "t_onset_sec": 1666.33,
+          "d_warn_sec": 1400.0,
+          "actionable_lead_sec": 266.33,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_02",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1233.71,
+          "t_onset_sec": 1615.89,
+          "d_warn_sec": null,
+          "actionable_lead_sec": null,
+          "warned": false
+        },
+        {
+          "run_id": "worker_lock_ramp_test_03",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1296.27,
+          "t_onset_sec": 1837.43,
+          "d_warn_sec": 1470.0,
+          "actionable_lead_sec": 367.43,
+          "warned": true
+        }
+      ]
+    },
+    "logistic_regression": {
+      "f_pred_runs_total": 10,
+      "f_pred_runs_warned": 9,
+      "actionable_warning_share": 0.9,
+      "lead_time_median_sec": 317.43,
+      "lead_time_iqr_sec": [
+        216.33,
+        444.58
+      ],
+      "lead_time_min_max_sec": [
+        195.57,
+        544.54
+      ],
+      "per_scenario": {
+        "memory_leak": {
+          "total": 4,
+          "warned": 4,
+          "leads_sec": [
+            544.54,
+            464.51,
+            444.55,
+            444.58
+          ],
+          "share": 1.0,
+          "median_lead_sec": 454.54
+        },
+        "network_drop": {
+          "total": 3,
+          "warned": 2,
+          "leads_sec": [
+            195.57,
+            226.8
+          ],
+          "share": 0.6667,
+          "median_lead_sec": 211.19
+        },
+        "worker_lock": {
+          "total": 3,
+          "warned": 3,
+          "leads_sec": [
+            216.33,
+            195.89,
+            317.43
+          ],
+          "share": 1.0,
+          "median_lead_sec": 216.33
+        }
+      },
+      "per_run": [
+        {
+          "run_id": "memory_leak_linear_test_01",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1220.74,
+          "t_onset_sec": 1874.54,
+          "d_warn_sec": 1330.0,
+          "actionable_lead_sec": 544.54,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_02",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.53,
+          "t_onset_sec": 1904.51,
+          "d_warn_sec": 1440.0,
+          "actionable_lead_sec": 464.51,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_03",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1244.64,
+          "t_onset_sec": 1904.55,
+          "d_warn_sec": 1460.0,
+          "actionable_lead_sec": 444.55,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_04",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.02,
+          "t_onset_sec": 1904.58,
+          "d_warn_sec": 1460.0,
+          "actionable_lead_sec": 444.58,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_01",
+          "scenario": "network_drop",
+          "t_inject_sec": 1289.95,
+          "t_onset_sec": 1605.57,
+          "d_warn_sec": 1410.0,
+          "actionable_lead_sec": 195.57,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_02",
+          "scenario": "network_drop",
+          "t_inject_sec": 973.14,
+          "t_onset_sec": 1245.17,
+          "d_warn_sec": null,
+          "actionable_lead_sec": null,
+          "warned": false
+        },
+        {
+          "run_id": "network_drop_ramp_test_03",
+          "scenario": "network_drop",
+          "t_inject_sec": 1031.1,
+          "t_onset_sec": 1366.8,
+          "d_warn_sec": 1140.0,
+          "actionable_lead_sec": 226.8,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_01",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1228.6,
+          "t_onset_sec": 1666.33,
+          "d_warn_sec": 1450.0,
+          "actionable_lead_sec": 216.33,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_02",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1233.71,
+          "t_onset_sec": 1615.89,
+          "d_warn_sec": 1420.0,
+          "actionable_lead_sec": 195.89,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_03",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1296.27,
+          "t_onset_sec": 1837.43,
+          "d_warn_sec": 1520.0,
+          "actionable_lead_sec": 317.43,
+          "warned": true
+        }
+      ]
+    },
+    "isolation_forest": {
+      "f_pred_runs_total": 10,
+      "f_pred_runs_warned": 9,
+      "actionable_warning_share": 0.9,
+      "lead_time_median_sec": 387.43,
+      "lead_time_iqr_sec": [
+        306.33,
+        644.54
+      ],
+      "lead_time_min_max_sec": [
+        265.17,
+        654.55
+      ],
+      "per_scenario": {
+        "memory_leak": {
+          "total": 4,
+          "warned": 4,
+          "leads_sec": [
+            644.54,
+            644.51,
+            654.55,
+            644.58
+          ],
+          "share": 1.0,
+          "median_lead_sec": 644.56
+        },
+        "network_drop": {
+          "total": 3,
+          "warned": 2,
+          "leads_sec": [
+            265.17,
+            326.8
+          ],
+          "share": 0.6667,
+          "median_lead_sec": 295.99
+        },
+        "worker_lock": {
+          "total": 3,
+          "warned": 3,
+          "leads_sec": [
+            306.33,
+            265.89,
+            387.43
+          ],
+          "share": 1.0,
+          "median_lead_sec": 306.33
+        }
+      },
+      "per_run": [
+        {
+          "run_id": "memory_leak_linear_test_01",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1220.74,
+          "t_onset_sec": 1874.54,
+          "d_warn_sec": 1230.0,
+          "actionable_lead_sec": 644.54,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_02",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.53,
+          "t_onset_sec": 1904.51,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.51,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_03",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1244.64,
+          "t_onset_sec": 1904.55,
+          "d_warn_sec": 1250.0,
+          "actionable_lead_sec": 654.55,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_04",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.02,
+          "t_onset_sec": 1904.58,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.58,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_01",
+          "scenario": "network_drop",
+          "t_inject_sec": 1289.95,
+          "t_onset_sec": 1605.57,
+          "d_warn_sec": null,
+          "actionable_lead_sec": null,
+          "warned": false
+        },
+        {
+          "run_id": "network_drop_ramp_test_02",
+          "scenario": "network_drop",
+          "t_inject_sec": 973.14,
+          "t_onset_sec": 1245.17,
+          "d_warn_sec": 980.0,
+          "actionable_lead_sec": 265.17,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_03",
+          "scenario": "network_drop",
+          "t_inject_sec": 1031.1,
+          "t_onset_sec": 1366.8,
+          "d_warn_sec": 1040.0,
+          "actionable_lead_sec": 326.8,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_01",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1228.6,
+          "t_onset_sec": 1666.33,
+          "d_warn_sec": 1360.0,
+          "actionable_lead_sec": 306.33,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_02",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1233.71,
+          "t_onset_sec": 1615.89,
+          "d_warn_sec": 1350.0,
+          "actionable_lead_sec": 265.89,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_03",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1296.27,
+          "t_onset_sec": 1837.43,
+          "d_warn_sec": 1450.0,
+          "actionable_lead_sec": 387.43,
+          "warned": true
+        }
+      ]
+    },
+    "statistical_zscore": {
+      "f_pred_runs_total": 10,
+      "f_pred_runs_warned": 10,
+      "actionable_warning_share": 1.0,
+      "lead_time_median_sec": 406.88,
+      "lead_time_iqr_sec": [
+        280.58,
+        644.53
+      ],
+      "lead_time_min_max_sec": [
+        255.57,
+        654.55
+      ],
+      "per_scenario": {
+        "memory_leak": {
+          "total": 4,
+          "warned": 4,
+          "leads_sec": [
+            644.54,
+            644.51,
+            654.55,
+            644.58
+          ],
+          "share": 1.0,
+          "median_lead_sec": 644.56
+        },
+        "network_drop": {
+          "total": 3,
+          "warned": 3,
+          "leads_sec": [
+            255.57,
+            265.17,
+            326.8
+          ],
+          "share": 1.0,
+          "median_lead_sec": 265.17
+        },
+        "worker_lock": {
+          "total": 3,
+          "warned": 3,
+          "leads_sec": [
+            436.33,
+            255.89,
+            377.43
+          ],
+          "share": 1.0,
+          "median_lead_sec": 377.43
+        }
+      },
+      "per_run": [
+        {
+          "run_id": "memory_leak_linear_test_01",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1220.74,
+          "t_onset_sec": 1874.54,
+          "d_warn_sec": 1230.0,
+          "actionable_lead_sec": 644.54,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_02",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.53,
+          "t_onset_sec": 1904.51,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.51,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_03",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1244.64,
+          "t_onset_sec": 1904.55,
+          "d_warn_sec": 1250.0,
+          "actionable_lead_sec": 654.55,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_04",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.02,
+          "t_onset_sec": 1904.58,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.58,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_01",
+          "scenario": "network_drop",
+          "t_inject_sec": 1289.95,
+          "t_onset_sec": 1605.57,
+          "d_warn_sec": 1350.0,
+          "actionable_lead_sec": 255.57,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_02",
+          "scenario": "network_drop",
+          "t_inject_sec": 973.14,
+          "t_onset_sec": 1245.17,
+          "d_warn_sec": 980.0,
+          "actionable_lead_sec": 265.17,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_03",
+          "scenario": "network_drop",
+          "t_inject_sec": 1031.1,
+          "t_onset_sec": 1366.8,
+          "d_warn_sec": 1040.0,
+          "actionable_lead_sec": 326.8,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_01",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1228.6,
+          "t_onset_sec": 1666.33,
+          "d_warn_sec": 1230.0,
+          "actionable_lead_sec": 436.33,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_02",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1233.71,
+          "t_onset_sec": 1615.89,
+          "d_warn_sec": 1360.0,
+          "actionable_lead_sec": 255.89,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_03",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1296.27,
+          "t_onset_sec": 1837.43,
+          "d_warn_sec": 1460.0,
+          "actionable_lead_sec": 377.43,
+          "warned": true
+        }
+      ]
+    },
+    "static_heuristic": {
+      "f_pred_runs_total": 10,
+      "f_pred_runs_warned": 10,
+      "actionable_warning_share": 1.0,
+      "lead_time_median_sec": 342.12,
+      "lead_time_iqr_sec": [
+        265.46,
+        644.53
+      ],
+      "lead_time_min_max_sec": [
+        235.89,
+        654.58
+      ],
+      "per_scenario": {
+        "memory_leak": {
+          "total": 4,
+          "warned": 4,
+          "leads_sec": [
+            644.54,
+            644.51,
+            654.55,
+            654.58
+          ],
+          "share": 1.0,
+          "median_lead_sec": 649.54
+        },
+        "network_drop": {
+          "total": 3,
+          "warned": 3,
+          "leads_sec": [
+            255.57,
+            265.17,
+            326.8
+          ],
+          "share": 1.0,
+          "median_lead_sec": 265.17
+        },
+        "worker_lock": {
+          "total": 3,
+          "warned": 3,
+          "leads_sec": [
+            266.33,
+            235.89,
+            357.43
+          ],
+          "share": 1.0,
+          "median_lead_sec": 266.33
+        }
+      },
+      "per_run": [
+        {
+          "run_id": "memory_leak_linear_test_01",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1220.74,
+          "t_onset_sec": 1874.54,
+          "d_warn_sec": 1230.0,
+          "actionable_lead_sec": 644.54,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_02",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.53,
+          "t_onset_sec": 1904.51,
+          "d_warn_sec": 1260.0,
+          "actionable_lead_sec": 644.51,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_03",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1244.64,
+          "t_onset_sec": 1904.55,
+          "d_warn_sec": 1250.0,
+          "actionable_lead_sec": 654.55,
+          "warned": true
+        },
+        {
+          "run_id": "memory_leak_linear_test_04",
+          "scenario": "memory_leak",
+          "t_inject_sec": 1248.02,
+          "t_onset_sec": 1904.58,
+          "d_warn_sec": 1250.0,
+          "actionable_lead_sec": 654.58,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_01",
+          "scenario": "network_drop",
+          "t_inject_sec": 1289.95,
+          "t_onset_sec": 1605.57,
+          "d_warn_sec": 1350.0,
+          "actionable_lead_sec": 255.57,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_02",
+          "scenario": "network_drop",
+          "t_inject_sec": 973.14,
+          "t_onset_sec": 1245.17,
+          "d_warn_sec": 980.0,
+          "actionable_lead_sec": 265.17,
+          "warned": true
+        },
+        {
+          "run_id": "network_drop_ramp_test_03",
+          "scenario": "network_drop",
+          "t_inject_sec": 1031.1,
+          "t_onset_sec": 1366.8,
+          "d_warn_sec": 1040.0,
+          "actionable_lead_sec": 326.8,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_01",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1228.6,
+          "t_onset_sec": 1666.33,
+          "d_warn_sec": 1400.0,
+          "actionable_lead_sec": 266.33,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_02",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1233.71,
+          "t_onset_sec": 1615.89,
+          "d_warn_sec": 1380.0,
+          "actionable_lead_sec": 235.89,
+          "warned": true
+        },
+        {
+          "run_id": "worker_lock_ramp_test_03",
+          "scenario": "worker_lock",
+          "t_inject_sec": 1296.27,
+          "t_onset_sec": 1837.43,
+          "d_warn_sec": 1480.0,
+          "actionable_lead_sec": 357.43,
+          "warned": true
+        }
+      ]
+    }
+  },
+  "detection_and_active_f1_test": {
+    "isolation_forest": {
+      "active_failure_f1": 0.5451,
+      "fault_runs_detected_post_inject": 22,
+      "fault_runs_total": 22,
+      "median_delay_relative_to_onset_sec": -114.65,
+      "iqr_delay_relative_to_onset_sec": [
+        -321.68,
+        -0.96
+      ]
+    },
+    "statistical_zscore": {
+      "active_failure_f1": 0.5631,
+      "fault_runs_detected_post_inject": 22,
+      "fault_runs_total": 22,
+      "median_delay_relative_to_onset_sec": -188.93,
+      "iqr_delay_relative_to_onset_sec": [
+        -364.77,
+        -9.95
+      ]
+    },
+    "static_heuristic": {
+      "active_failure_f1": 0.7009,
+      "fault_runs_detected_post_inject": 22,
+      "fault_runs_total": 22,
+      "median_delay_relative_to_onset_sec": -168.93,
+      "iqr_delay_relative_to_onset_sec": [
+        -311.68,
+        -9.95
+      ]
+    },
+    "logistic_regression": {
+      "active_failure_f1": 0.782,
+      "fault_runs_detected_post_inject": 22,
+      "fault_runs_total": 22,
+      "median_delay_relative_to_onset_sec": -139.45,
+      "iqr_delay_relative_to_onset_sec": [
+        -239.79,
+        -0.2
+      ]
+    },
+    "lightgbm": {
+      "active_failure_f1": 0.5159,
+      "fault_runs_detected_post_inject": 16,
+      "fault_runs_total": 22,
+      "median_delay_relative_to_onset_sec": -214.64,
+      "iqr_delay_relative_to_onset_sec": [
+        -436.7,
+        -91.19
+      ]
+    }
+  },
+  "shap_and_rca": {
+    "top_15_global_features": [
+      {
+        "rank": 1,
+        "feature": "pay_rss_mb_last",
+        "mean_abs_shap": 0.59993
+      },
+      {
+        "rank": 2,
+        "feature": "pay_rss_slope_60s_mean",
+        "mean_abs_shap": 0.59823
+      },
+      {
+        "rank": 3,
+        "feature": "inv_rss_mb_mean",
+        "mean_abs_shap": 0.4358
+      },
+      {
+        "rank": 4,
+        "feature": "gw_p95_ms_max",
+        "mean_abs_shap": 0.30833
+      },
+      {
+        "rank": 5,
+        "feature": "gw_nom_rps_mean",
+        "mean_abs_shap": 0.14223
+      },
+      {
+        "rank": 6,
+        "feature": "pay_rss_slope_600s_ols",
+        "mean_abs_shap": 0.13369
+      },
+      {
+        "rank": 7,
+        "feature": "pay_share_of_hold",
+        "mean_abs_shap": 0.12362
+      },
+      {
+        "rank": 8,
+        "feature": "inv_share_of_hold",
+        "mean_abs_shap": 0.10224
+      },
+      {
+        "rank": 9,
+        "feature": "order_sem_hold_mean_ms",
+        "mean_abs_shap": 0.03358
+      },
+      {
+        "rank": 10,
+        "feature": "order_self_share_of_hold",
+        "mean_abs_shap": 0.00719
+      },
+      {
+        "rank": 11,
+        "feature": "gw_p50_ms_mean",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "rank": 12,
+        "feature": "gw_p95_ms_mean",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "rank": 13,
+        "feature": "gw_goodput_mean",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "rank": 14,
+        "feature": "gw_goodput_min",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "rank": 15,
+        "feature": "gw_bulk_rps_mean",
+        "mean_abs_shap": 0.0
+      }
+    ],
+    "per_scenario_top5_features": {
+      "memory_leak": [
+        {
+          "feature": "pay_rss_slope_60s_mean",
+          "mean_abs_shap": 0.98167
+        },
+        {
+          "feature": "pay_rss_mb_last",
+          "mean_abs_shap": 0.93761
+        },
+        {
+          "feature": "inv_rss_mb_mean",
+          "mean_abs_shap": 0.44007
+        },
+        {
+          "feature": "gw_p95_ms_max",
+          "mean_abs_shap": 0.34021
+        },
+        {
+          "feature": "pay_rss_slope_600s_ols",
+          "mean_abs_shap": 0.24112
+        }
+      ],
+      "worker_lock": [
+        {
+          "feature": "inv_rss_mb_mean",
+          "mean_abs_shap": 0.42821
+        },
+        {
+          "feature": "pay_rss_mb_last",
+          "mean_abs_shap": 0.35688
+        },
+        {
+          "feature": "gw_p95_ms_max",
+          "mean_abs_shap": 0.33296
+        },
+        {
+          "feature": "pay_rss_slope_60s_mean",
+          "mean_abs_shap": 0.19448
+        },
+        {
+          "feature": "pay_share_of_hold",
+          "mean_abs_shap": 0.18908
+        }
+      ],
+      "network_drop": [
+        {
+          "feature": "pay_rss_slope_60s_mean",
+          "mean_abs_shap": 0.49074
+        },
+        {
+          "feature": "inv_rss_mb_mean",
+          "mean_abs_shap": 0.4377
+        },
+        {
+          "feature": "pay_rss_mb_last",
+          "mean_abs_shap": 0.39276
+        },
+        {
+          "feature": "gw_p95_ms_max",
+          "mean_abs_shap": 0.24118
+        },
+        {
+          "feature": "gw_nom_rps_mean",
+          "mean_abs_shap": 0.12663
+        }
+      ]
+    },
+    "correlation_group_masking_audit": {
+      "num_correlation_groups_rho_gt_0_8": 24,
+      "top3_group_features": [
+        [
+          "pay_rss_mb_last"
+        ],
+        [
+          "pay_rss_slope_60s_mean",
+          "pay_rss_slope_600s_ols"
+        ],
+        [
+          "inv_rss_mb_mean"
+        ]
+      ],
+      "matched_base_pr_auc": 0.8054,
+      "top3_masked_pr_drop": 0.3087,
+      "random3_mean_pr_drop": 0.0154,
+      "relative_excess_degradation": 19.0616,
+      "passed_ge_40pct_more_than_random": true
+    },
+    "service_localization_non_crash_test": {
+      "non_crash_fault_runs": 16,
+      "shap_hit_at_1": 0.5,
+      "shap_mrr": 0.7031,
+      "heuristic_z_hit_at_1": 0.9375,
+      "heuristic_z_mrr": 0.9688
+    }
+  },
+  "evaluation_gates": {
+    "audit_1_elapsed_time_auc_le_0_55": true,
+    "audit_2_pre_inject_auc_le_0_55": false,
+    "matched_test_pr_auc_ge_0_75": true,
+    "unmatched_test_pr_margin_ge_0_15": true,
+    "unmatched_test_pr_norm_gain_ge_0_30": true,
+    "clean_test_false_alerts_le_1_per_hr": false,
+    "actionable_warning_share_ge_0_70": true,
+    "shap_masking_excess_ge_0_40": true
+  },
+  "evaluation_gates_logistic_regression": {
+    "audit_1_elapsed_time_auc_le_0_55": true,
+    "audit_2_pre_inject_auc_le_0_55": false,
+    "matched_test_pr_auc_ge_0_75": true,
+    "unmatched_test_pr_margin_ge_0_15": true,
+    "unmatched_test_pr_norm_gain_ge_0_30": true,
+    "clean_test_false_alerts_le_1_per_hr": true,
+    "actionable_warning_share_ge_0_70": true,
+    "heuristic_z_hit_at_1_ge_0_80": true
+  },
+  "all_s8_gates_passed": false
+}
