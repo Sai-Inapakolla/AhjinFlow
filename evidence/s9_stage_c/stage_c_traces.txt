@@ -1,0 +1,31 @@
+=== stage_c_p1_surge (fast_path) final=NORMAL dispatched=1 ===
+t=1192.6s (NORMAL -> PRE_BREACH_WARNING) [model_prob_ge_0.9584] action=None target=None self_induced=False
+t=1202.7s (PRE_BREACH_WARNING -> FAST_PATH_EXECUTING) [heuristic_p1_bulk_ingress_surge] action=THROTTLE_ENDPOINT target=gateway self_induced=False
+t=1202.7s (FAST_PATH_EXECUTING -> FAST_PATH_VERIFYING) [fast_path_dispatch_ok] action=THROTTLE_ENDPOINT target=gateway self_induced=False
+t=1262.7s (FAST_PATH_VERIFYING -> PRE_BREACH_RESOLVED) [hyst_6_ticks_and_clean_window] action=THROTTLE_ENDPOINT target=gateway self_induced=False
+t=1262.7s (PRE_BREACH_RESOLVED -> NORMAL) [pre_breach_resolved_cooldown_300s] action=None target=None self_induced=False
+  TICKET: [#1] ACCEPTED HTTP=200 action=THROTTLE_ENDPOINT target=gateway heuristic=bulk_ingress_surge policy=v1 nonce=0c88bce9.. ttl=30.0s exp_utc=1796617935.226 detail=gateway_policy_ticket_verified
+
+=== stage_c_p2_leak (fast_path) final=NORMAL dispatched=1 ===
+t=1323.2s (NORMAL -> PRE_BREACH_WARNING) [model_prob_ge_0.9584] action=None target=None self_induced=False
+t=1333.2s (PRE_BREACH_WARNING -> FAST_PATH_EXECUTING) [heuristic_p2_memory_slope_breach] action=RESTART_CONTAINER target=payment-service self_induced=False
+t=1333.2s (FAST_PATH_EXECUTING -> FAST_PATH_VERIFYING) [fast_path_dispatch_ok] action=RESTART_CONTAINER target=payment-service self_induced=False
+t=1393.2s (FAST_PATH_VERIFYING -> PRE_BREACH_RESOLVED) [hyst_6_ticks_and_clean_window] action=RESTART_CONTAINER target=payment-service self_induced=False
+t=1393.2s (PRE_BREACH_RESOLVED -> NORMAL) [pre_breach_resolved_cooldown_300s] action=None target=None self_induced=False
+  TICKET: [#1] ACCEPTED HTTP=204 action=RESTART_CONTAINER target=payment-service heuristic=memory_slope_breach policy=v1 nonce=1fc3e844.. ttl=30.0s exp_utc=1796617936.232 detail=proxy_verified_ok
+
+=== stage_c_p3_netdrop_order (fast_path) final=NORMAL dispatched=1 ===
+t=1234.3s (NORMAL -> PRE_BREACH_WARNING) [model_prob_ge_0.9584] action=None target=None self_induced=False
+t=1245.9s (PRE_BREACH_WARNING -> FAST_PATH_EXECUTING) [heuristic_p3_queue_slope_breach] action=RESTART_CONTAINER target=order-service self_induced=False
+t=1245.9s (FAST_PATH_EXECUTING -> FAST_PATH_VERIFYING) [fast_path_dispatch_ok] action=RESTART_CONTAINER target=order-service self_induced=False
+t=1305.9s (FAST_PATH_VERIFYING -> PRE_BREACH_RESOLVED) [hyst_6_ticks_and_clean_window] action=RESTART_CONTAINER target=order-service self_induced=False
+t=1305.9s (PRE_BREACH_RESOLVED -> NORMAL) [pre_breach_resolved_cooldown_300s] action=None target=None self_induced=False
+  TICKET: [#1] ACCEPTED HTTP=204 action=RESTART_CONTAINER target=order-service heuristic=queue_slope_breach policy=v1 nonce=e09a9d20.. ttl=30.0s exp_utc=1796617937.126 detail=proxy_verified_ok
+
+=== stage_c_slow_crash (slow_path) final=RESOLVED dispatched=1 ===
+t=1595.5s (NORMAL -> TRIGGERED) [watchdog_12_tick_breach] rca=None action=None target=None flap=0
+t=1595.5s (TRIGGERED -> INVESTIGATING) [root_fault_rca_start] rca=None action=None target=None flap=0
+t=1595.5s (INVESTIGATING -> AWAITING_APPROVAL) [rca_plan_validated] rca=payment-service action=RESTART_CONTAINER target=payment-service flap=0
+t=1595.5s (AWAITING_APPROVAL -> EXECUTING_RECOVERY) [signed_approval_and_fresh_plan_ok] rca=payment-service action=RESTART_CONTAINER target=payment-service flap=0
+t=1595.5s (EXECUTING_RECOVERY -> VERIFYING) [recovery_dispatched_ok] rca=payment-service action=RESTART_CONTAINER target=payment-service flap=0
+t=1660.5s (VERIFYING -> RESOLVED) [warmup_15s_and_clean_window_60s_ok] rca=payment-service action=RESTART_CONTAINER target=payment-service flap=0

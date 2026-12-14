@@ -1,0 +1,79 @@
+{
+  "audit": "S9A_PRE_STAGE_D_FINAL_SAFETY_AUDIT",
+  "generated_utc": "2026-12-07T04:38:02.744469+00:00",
+  "execution_mode": "windows_native_subprocess",
+  "audit_1_frozen_artifacts": {
+    "dataset_s8_sha256_ok": true,
+    "evidence_s6_sha256_ok": true,
+    "frozen_paths_git_dirty": false,
+    "s8_files": {
+      "s8_evaluation_report.json": "b5a278c776dea30d0b5583f9af0a860cb5aff5bc8887e456d62324ee08e5991c",
+      "s8_model_card.md": "4df445648ff9bb2087130021227a1d80f7cfd606574864b267397e9c47f1a88e"
+    }
+  },
+  "audit_2_stage_b_c_manifests": {
+    "stage_b_sha256_verified": 2,
+    "stage_c_sha256_verified": 3,
+    "stage_b_executed_actions": 0,
+    "stage_c_live_services_mutated": 0
+  },
+  "audit_3_static_security": {
+    "fail_closed_ticket_default": true,
+    "proxy_restart_allowlist": [
+      "inventory-service",
+      "order-service",
+      "payment-service"
+    ],
+    "domain_prefix": "AHJINFLOW_RECOVERY_AUTH_V1:",
+    "max_clock_skew_sec": 1.0,
+    "fast_path_ttl_default_min_sec": [
+      30.0,
+      15.0
+    ],
+    "readonly_modules_clean": true
+  },
+  "audit_4_stage_b_runtime_trap": {
+    "popen": 0,
+    "tcp_connect": 0
+  },
+  "audit_5_stage_c_dry_run_trap": {
+    "popen_calls": 0,
+    "real_tcp_service_connects": 0,
+    "traces_completed": [
+      "stage_c_p1",
+      "stage_c_p2",
+      "stage_c_p3",
+      "stage_c_slow"
+    ]
+  },
+  "audit_6_cross_process_proxy_matrix": {
+    "rejections": {
+      "missing_empty": 401,
+      "missing_bare_heuristic": 401,
+      "bad_signature": 401,
+      "wrong_domain": 401,
+      "wrong_target": 403,
+      "gateway_forbidden": 403,
+      "wrong_policy": 401,
+      "modified_snapshot": 401,
+      "skew_gt_1s": 401
+    },
+    "stub_calls_after_rejects": 0,
+    "ledger_events_after_rejects": 0,
+    "valid_order_fast_path_status": 204,
+    "concurrent_16_statuses": {
+      "204": 1,
+      "400": 15
+    },
+    "per_container_rate_limit_status": 429,
+    "slow_path_inventory_status": 204,
+    "global_cap_4th_restart_status": 429,
+    "total_stub_calls": 3,
+    "ledger_events_count": 6,
+    "ledger_hmac_chain_verified": true,
+    "cross_process_untrusted_clock_status": 401,
+    "final_stub_calls": 3
+  },
+  "audit_7_post_audit_open_ports": [],
+  "audit_verdict": "PASS_READY_FOR_STAGE_D_REVIEW"
+}

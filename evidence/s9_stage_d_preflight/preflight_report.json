@@ -1,0 +1,65 @@
+{
+  "preflight": "S9A_STAGE_D_SAFETY_HARDENING",
+  "generated_utc": "2026-12-07T05:04:34.312973+00:00",
+  "execution_mode": "windows_native_subprocess",
+  "live_stage_d_executed": false,
+  "frozen_artifacts_intact": {
+    "s8": {
+      "s8_evaluation_report.json": "b5a278c776dea30d0b5583f9af0a860cb5aff5bc8887e456d62324ee08e5991c",
+      "s8_model_card.md": "4df445648ff9bb2087130021227a1d80f7cfd606574864b267397e9c47f1a88e"
+    },
+    "s6": {
+      "logs/check_invariants.log": "edd5700ca73437c011c5736ad521a48ba06c049e64be230828e62eef23419ff7",
+      "logs/runner.log": "a9944804569cfa48a60464b0008422e53389418d04fb469f51108231075018b7",
+      "logs/services/docker-proxy.log": "c61f1d2b70ef8bd929e84ba20105d379913880031566649e4b9a25898aec9343",
+      "logs/services/gateway.log": "656a4544162d89dcb217251c6f7f2012b484540163294cb70a9a20548c8afc7a",
+      "logs/services/inventory-service.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/services/order-service.log": "3ddb1d91d6118daf868ef867b6cde9e766511d90ea17b8dc3847d2c0d10fd79c",
+      "logs/services/payment-service.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/simulate_audits.log": "5a38d76395bd9c3a70cdcbe80b3f7ba1d55ab76731bbe460ad3906811ea1cf8e",
+      "logs/test_crypto_security.log": "9281e838e472d90548aacbe5ca5bcb57fc92931e409555c46a9252fa2a41e111",
+      "logs/verify_s6.log": "ce85ccff8fcd94a0729b23680a9e486bd68076a4afcfe2b03e61805f8eaeb491",
+      "s6_verification_results.json": "98ad3642bf1ccd8b14e67941217bb709032b9efb082672f08de570f13d1082a6"
+    }
+  },
+  "negative_proxy_startup_returncodes": {
+    "unset": 1,
+    "empty": 1,
+    "malformed": 1,
+    "zero": 1,
+    "below_min_4": 1
+  },
+  "positive_stub_routing_and_proxy_kill_switch": {
+    "single_proxy_count": 1,
+    "proxy_healthz_instance": 6,
+    "accepted_order_status": 204,
+    "observed_stub_targets": [
+      [
+        "order-service",
+        "/admin/reset"
+      ]
+    ],
+    "default_ports_open_during_test": [],
+    "kill_switch_proxy_status": 503
+  },
+  "post_cleanup_open_ports": [],
+  "proposed_stage_d_plan": {
+    "instance_id": 5,
+    "isolated_ports": {
+      "gateway": 8130,
+      "order-service": 8131,
+      "payment-service": 8132,
+      "inventory-service": 8133,
+      "docker-proxy": 9050
+    },
+    "max_restarts": 2,
+    "max_throttles": 1,
+    "total_timeout_sec": 360.0,
+    "restart_taxonomy": {
+      "admin_reset_204": "windows_native_service_reset",
+      "process_respawn": "process_termination_and_respawn",
+      "docker_restart": "linux_docker_container_restart",
+      "healthz_restored": "service_health_restoration"
+    }
+  }
+}

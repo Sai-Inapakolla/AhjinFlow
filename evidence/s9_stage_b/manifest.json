@@ -1,0 +1,19 @@
+{
+  "stage": "S9A_PHASE6_STAGE_B_SHADOW_MODE",
+  "generated_utc": "2026-12-07T04:15:56.720564+00:00",
+  "execution_mode_live": "windows_native_subprocess",
+  "files": {
+    "shadow_decisions.jsonl": {
+      "sha256": "f12de57444e39f061687044bf8c50bd75bea63fc06ef524ae380b6107e3f3542",
+      "bytes": 14605220
+    },
+    "stage_b_summary.json": {
+      "sha256": "e49d17398342ac26bd27a108581edd3da0f68588ca8759eadf027c6f2dc2e871",
+      "bytes": 9274
+    }
+  },
+  "frozen_s8_sha256": {
+    "s8_evaluation_report.json": "b5a278c776dea30d0b5583f9af0a860cb5aff5bc8887e456d62324ee08e5991c",
+    "s8_model_card.md": "4df445648ff9bb2087130021227a1d80f7cfd606574864b267397e9c47f1a88e"
+  }
+}

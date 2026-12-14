@@ -1,0 +1,23 @@
+{
+  "stage": "S9A_PHASE6_STAGE_C_AUTHORIZED_DRY_RUN",
+  "generated_utc": "2026-12-07T04:31:52.910976+00:00",
+  "execution_mode": "windows_native_subprocess",
+  "files": {
+    "stage_c_traces.txt": {
+      "sha256": "b09a6fb4a2b0cd036ce94c2fcd29477739b74534b6e733a24f8836998c66db17",
+      "bytes": 3702
+    },
+    "proxy_ledger_events.json": {
+      "sha256": "8be142296ffb930fbf5e16d751ae7d43d7ad2c9cf9034db968a30332241c04f4",
+      "bytes": 3272
+    },
+    "stage_c_summary.json": {
+      "sha256": "3463caddd664843fb776a4f603abbf06c485b44274806a093bc36079475f648e",
+      "bytes": 2036
+    }
+  },
+  "frozen_s8_sha256": {
+    "s8_evaluation_report.json": "b5a278c776dea30d0b5583f9af0a860cb5aff5bc8887e456d62324ee08e5991c",
+    "s8_model_card.md": "4df445648ff9bb2087130021227a1d80f7cfd606574864b267397e9c47f1a88e"
+  }
+}

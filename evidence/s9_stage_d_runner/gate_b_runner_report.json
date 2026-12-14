@@ -1,0 +1,390 @@
+{
+  "gate": "S9A_STAGE_D_GATE_B_ISOLATED_RUNNER",
+  "generated_utc": "2026-12-07T17:41:11.467685+00:00",
+  "stage_d_authorization_status": "HOLD \u2014 NO GO",
+  "live_recovery_actions_executed": 0,
+  "execution_mode": "windows_native_subprocess",
+  "restart_taxonomy": {
+    "admin_reset_204": "windows_native_service_reset",
+    "process_respawn": "process_termination_and_respawn",
+    "docker_restart": "linux_docker_container_restart",
+    "healthz_restored": "service_health_restoration"
+  },
+  "instance_id": 5,
+  "readonly_validation": {
+    "mode": "readonly",
+    "instance_id": 5,
+    "live_recovery_actions_executed": 0,
+    "preflight": {
+      "instance_id": 5,
+      "isolated_port_map": {
+        "gateway": 8130,
+        "order-service": 8131,
+        "payment-service": 8132,
+        "inventory-service": 8133,
+        "docker-proxy": 9050
+      },
+      "isolated_ports": [
+        8130,
+        8131,
+        8132,
+        8133,
+        9050
+      ],
+      "default_s7_ports": [
+        8080,
+        8081,
+        8082,
+        8083,
+        9000
+      ],
+      "validated_destinations": {
+        "gateway": "http://127.0.0.1:8130/admin/rate_limit",
+        "order-service": "http://127.0.0.1:8131/admin/reset",
+        "payment-service": "http://127.0.0.1:8132/admin/reset",
+        "inventory-service": "http://127.0.0.1:8133/admin/reset"
+      },
+      "frozen_s8_checksums": {
+        "s8_evaluation_report.json": "b5a278c776dea30d0b5583f9af0a860cb5aff5bc8887e456d62324ee08e5991c",
+        "s8_model_card.md": "4df445648ff9bb2087130021227a1d80f7cfd606574864b267397e9c47f1a88e"
+      },
+      "frozen_s6_count": 11
+    },
+    "child_report": {
+      "mode": "readonly",
+      "instance_id": 5,
+      "execution_mode": "windows_native_subprocess",
+      "proxy_reported_execution_mode": "windows_native_subprocess",
+      "live_recovery_actions_executed": 0,
+      "isolated_ports": {
+        "gateway": 8130,
+        "order-service": 8131,
+        "payment-service": 8132,
+        "inventory-service": 8133,
+        "docker-proxy": 9050
+      },
+      "spawned_processes": [
+        {
+          "name": "inventory-service",
+          "pid": 12808,
+          "create_time": 1796665241.7274723,
+          "port": 8133
+        },
+        {
+          "name": "payment-service",
+          "pid": 19964,
+          "create_time": 1796665241.7369936,
+          "port": 8132
+        },
+        {
+          "name": "order-service",
+          "pid": 6236,
+          "create_time": 1796665241.7498415,
+          "port": 8131
+        },
+        {
+          "name": "gateway",
+          "pid": 9452,
+          "create_time": 1796665241.7631004,
+          "port": 8130
+        },
+        {
+          "name": "docker-proxy",
+          "pid": 1708,
+          "create_time": 1796665241.7752967,
+          "port": 9050
+        }
+      ],
+      "single_proxy_verified": {
+        "proxy_count": 1,
+        "expected_pid": 1708,
+        "healthz_instance": 5,
+        "max_restarts": 2
+      },
+      "metrics_ok": {
+        "gateway": true,
+        "order-service": true,
+        "payment-service": true,
+        "inventory-service": true
+      },
+      "frozen_s8_readonly_probe": {
+        "p_warn": 0.9584,
+        "p_hyst": 0.5,
+        "zero_sample_prob": 4.1432487187955755e-199,
+        "zero_sample_pred": 0
+      },
+      "default_s7_ports_open_during": [],
+      "default_s7_proxies_during": []
+    },
+    "stop_receipt": {
+      "instance_id": 5,
+      "expected_run_token": "stage_d_exec_5_cf2e2bf6bbb74b51b366f18daa2ab8c0",
+      "state_file_present": true,
+      "tracked_entries_checked": 5,
+      "isolated_ports_checked": [
+        8130,
+        8131,
+        8132,
+        8133,
+        9050
+      ],
+      "default_ports_checked": [
+        8080,
+        8081,
+        8082,
+        8083,
+        9000
+      ],
+      "stopped_pids": [],
+      "already_exited_pids": [
+        12808,
+        19964,
+        6236,
+        9452,
+        1708
+      ],
+      "pid_reuse_skipped_pids": [],
+      "unowned_contamination_pids": [],
+      "verified_identities": [],
+      "isolated_open_ports_after": [],
+      "default_s7_open_ports_after": [],
+      "errors": [],
+      "stop_executed": true
+    },
+    "teardown_report": {
+      "stop_execution_isolation": "separate_process",
+      "stop_called": true,
+      "stop_pid": 16252,
+      "stop_returncode": 0,
+      "stop_duration_sec": 5.2835,
+      "stop_timed_out": false,
+      "stop_process_terminated": true,
+      "stop_descendant_cleanup_verified": true,
+      "stop_cleaned_descendant_pids": [],
+      "stop_lingering_descendant_pids": [],
+      "stop_final_scan_lingering_pids": [],
+      "stop_inspection_errors": [],
+      "stop_before_scans_verified": true,
+      "stop_late_descendant_discovered": false,
+      "stop_late_termination_attempted_pids": [],
+      "stop_late_termination_confirmed": null,
+      "stop_post_late_verification_scan_completed": false,
+      "stop_post_late_surviving_pids": [],
+      "child_pid": 11996,
+      "child_returncode": 0,
+      "child_terminated": true,
+      "descendant_cleanup_verified": true,
+      "cleaned_descendant_pids": [
+        12808,
+        19964,
+        6236,
+        9452,
+        1708
+      ],
+      "lingering_descendant_pids": [],
+      "final_scan_lingering_pids": [],
+      "process_inspection_errors": [],
+      "late_descendant_discovered": false,
+      "late_termination_attempted_pids": [],
+      "late_termination_confirmed": null,
+      "post_late_verification_scan_completed": false,
+      "post_late_surviving_pids": [],
+      "ports_clean": true,
+      "processes_clean": true,
+      "teardown_errors": {}
+    },
+    "post_run_open_ports": [],
+    "post_run_proxy_processes": []
+  },
+  "dryrun_validation": {
+    "mode": "dry_run",
+    "instance_id": 5,
+    "live_recovery_actions_executed": 0,
+    "preflight": {
+      "instance_id": 5,
+      "isolated_port_map": {
+        "gateway": 8130,
+        "order-service": 8131,
+        "payment-service": 8132,
+        "inventory-service": 8133,
+        "docker-proxy": 9050
+      },
+      "isolated_ports": [
+        8130,
+        8131,
+        8132,
+        8133,
+        9050
+      ],
+      "default_s7_ports": [
+        8080,
+        8081,
+        8082,
+        8083,
+        9000
+      ],
+      "validated_destinations": {
+        "gateway": "http://127.0.0.1:8130/admin/rate_limit",
+        "order-service": "http://127.0.0.1:8131/admin/reset",
+        "payment-service": "http://127.0.0.1:8132/admin/reset",
+        "inventory-service": "http://127.0.0.1:8133/admin/reset"
+      },
+      "frozen_s8_checksums": {
+        "s8_evaluation_report.json": "b5a278c776dea30d0b5583f9af0a860cb5aff5bc8887e456d62324ee08e5991c",
+        "s8_model_card.md": "4df445648ff9bb2087130021227a1d80f7cfd606574864b267397e9c47f1a88e"
+      },
+      "frozen_s6_count": 11
+    },
+    "child_report": {
+      "mode": "dry_run",
+      "instance_id": 5,
+      "execution_mode": "windows_native_subprocess",
+      "proxy_reported_execution_mode": "windows_native_subprocess",
+      "live_recovery_actions_executed": 0,
+      "spawned_processes": [
+        {
+          "name": "docker-proxy",
+          "pid": 18820,
+          "create_time": 1796665259.1623204,
+          "port": 9050
+        }
+      ],
+      "dryrun_stub_targets": [
+        [
+          "order-service",
+          "/admin/reset"
+        ]
+      ],
+      "dryrun_stub_calls": [
+        {
+          "service": "order-service",
+          "path": "/admin/reset",
+          "ts_utc": 1796665260.4703832
+        }
+      ],
+      "single_proxy_verified": {
+        "proxy_count": 1,
+        "expected_pid": 18820,
+        "healthz_instance": 5
+      },
+      "proxy_security_checks": {
+        "unsigned_status": 401,
+        "bad_signature_status": 401,
+        "wrong_target_status": 403,
+        "valid_signed_status": 204,
+        "replay_nonce_status": 400,
+        "healthz_kill_switch_active": true,
+        "kill_switch_dispatch_status": 503,
+        "events_count": 2,
+        "events_hmac_chain_ok": true
+      },
+      "gateway_dryrun_checks": {
+        "disposable_child_enforced": true,
+        "disposable_child_pid": 7644,
+        "missing_ticket_status": 401,
+        "first_signed_throttle_status": 200,
+        "replay_status": 400,
+        "second_throttle_cap_status": 429,
+        "kill_switch_status": 503,
+        "ledger_integrity_ok": true,
+        "ledger_blocks_count": 2
+      },
+      "default_s7_ports_open_during": [],
+      "default_s7_proxies_during": []
+    },
+    "stop_receipt": {
+      "instance_id": 5,
+      "expected_run_token": "stage_d_exec_5_f30570696b9641d88f741981b80f2417",
+      "state_file_present": true,
+      "tracked_entries_checked": 1,
+      "isolated_ports_checked": [
+        8130,
+        8131,
+        8132,
+        8133,
+        9050
+      ],
+      "default_ports_checked": [
+        8080,
+        8081,
+        8082,
+        8083,
+        9000
+      ],
+      "stopped_pids": [],
+      "already_exited_pids": [
+        18820
+      ],
+      "pid_reuse_skipped_pids": [],
+      "unowned_contamination_pids": [],
+      "verified_identities": [],
+      "isolated_open_ports_after": [],
+      "default_s7_open_ports_after": [],
+      "errors": [],
+      "stop_executed": true
+    },
+    "teardown_report": {
+      "stop_execution_isolation": "separate_process",
+      "stop_called": true,
+      "stop_pid": 18752,
+      "stop_returncode": 0,
+      "stop_duration_sec": 4.8432,
+      "stop_timed_out": false,
+      "stop_process_terminated": true,
+      "stop_descendant_cleanup_verified": true,
+      "stop_cleaned_descendant_pids": [],
+      "stop_lingering_descendant_pids": [],
+      "stop_final_scan_lingering_pids": [],
+      "stop_inspection_errors": [],
+      "stop_before_scans_verified": true,
+      "stop_late_descendant_discovered": false,
+      "stop_late_termination_attempted_pids": [],
+      "stop_late_termination_confirmed": null,
+      "stop_post_late_verification_scan_completed": false,
+      "stop_post_late_surviving_pids": [],
+      "child_pid": 7644,
+      "child_returncode": 0,
+      "child_terminated": true,
+      "descendant_cleanup_verified": true,
+      "cleaned_descendant_pids": [
+        18820
+      ],
+      "lingering_descendant_pids": [],
+      "final_scan_lingering_pids": [],
+      "process_inspection_errors": [],
+      "late_descendant_discovered": false,
+      "late_termination_attempted_pids": [],
+      "late_termination_confirmed": null,
+      "post_late_verification_scan_completed": false,
+      "post_late_surviving_pids": [],
+      "ports_clean": true,
+      "processes_clean": true,
+      "teardown_errors": {}
+    },
+    "post_run_open_ports": [],
+    "post_run_proxy_processes": []
+  },
+  "preserved_artifacts": {
+    "s8": {
+      "s8_evaluation_report.json": "b5a278c776dea30d0b5583f9af0a860cb5aff5bc8887e456d62324ee08e5991c",
+      "s8_model_card.md": "4df445648ff9bb2087130021227a1d80f7cfd606574864b267397e9c47f1a88e"
+    },
+    "s6_count": 11
+  },
+  "post_suite_cleanliness": {
+    "open_ports": [],
+    "running_proxies": []
+  },
+  "superseded_reports": [
+    {
+      "path": "superseded/gate_b_runner_report_superseded_40ad14ebc128.json",
+      "sha256": "40ad14ebc128ae27fe797cf94b0ade8dfbbfba607e42c7c3ea08c4062a0afacf",
+      "status": "SUPERSEDED"
+    },
+    {
+      "path": "superseded/gate_b_runner_report_superseded_6eb506127670.json",
+      "sha256": "6eb506127670f24cf1d32e822d0785cee3320e8f33873b143e53750058748d16",
+      "status": "SUPERSEDED"
+    }
+  ]
+}
