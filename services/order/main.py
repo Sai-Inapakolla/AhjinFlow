@@ -69,6 +69,18 @@ async def shutdown():
 async def healthz():
     return {"status": "ok", "service": "order-service", "instance": INSTANCE_ID}
 
+
+@app.get("/admin/chaos/status")
+async def chaos_status():
+    """Read-only inspection of order worker lock and queue state."""
+    return {
+        "lock_active": bool(CHAOS_LOCK_STATE["active"]),
+        "lock_delay_sec": float(CHAOS_LOCK_STATE["lock_delay_sec"]),
+        "affected_fraction": float(CHAOS_LOCK_STATE["affected_fraction"]),
+        "queue_depth": int(QUEUE_DEPTH._value.get()),
+        "active_workers": int(ACTIVE_ORDER_WORKERS._value.get()),
+    }
+
 @app.get("/metrics")
 async def metrics():
     return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)

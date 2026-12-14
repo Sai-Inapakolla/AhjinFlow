@@ -12,6 +12,11 @@ ahjinflow_camber*.zip
 # Logs & temporary scratch artifacts
 *.log
 *.tmp
+*.sentinel
+
+# Large trace dumps & superseded evidence drafts
+evidence/s9_stage_b/shadow_decisions.jsonl
+evidence/s9_stage_d_runner/superseded/
 
 # S7 local/archived/partial/contended telemetry & unaccepted outputs
 dataset/archive/

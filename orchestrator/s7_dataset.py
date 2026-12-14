@@ -384,6 +384,10 @@ class S7StackHarness:
                     p.wait(timeout=3)
             except subprocess.TimeoutExpired:
                 p.kill()
+                try:
+                    p.wait(timeout=2)
+                except Exception:
+                    pass
             except Exception:
                 pass
         self.processes.clear()
